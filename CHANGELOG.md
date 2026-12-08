@@ -3,6 +3,11 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.2.17] - 2026-12-08
+
+Fixed /nn handling with deferred foreign keys (#87).
+Added VECTOR dimensions, formats, and storage options (#88).
+
 ## [1.2.16] - 2026-12-08
 
 Fixed invalid foreign key identifiers for non-ASCII table names (#90).

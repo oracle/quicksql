@@ -458,15 +458,16 @@ let tree = (function(){
             const vectPos = this.indexOf(mnemonics, true);  
             const src = this.src; 
             if( 0 < vectPos ) {
-                var start = src[vectPos].begin;
-                var end = src[vectPos].end;
-                let dim = src[vectPos].value.substring(mnemonics.length);
-                if( '' == dim ) {
-                    let oParenPos = this.indexOf('(');
-                    if( oParenPos == dim + 1 ) {
-                        dim = src[dim+2].value;
+                if( src[vectPos].value.length == mnemonics.length && src[vectPos+1]?.value == '(' ) {
+                    let closeParen = vectPos + 2;
+                    while( closeParen < src.length && src[closeParen].value != ')' && src[closeParen].value != '/' && src[closeParen].value != '[' )
+                        closeParen++;
+                    if( closeParen < src.length && src[closeParen].value == ')' ) {
+                        const args = src.slice(vectPos+2,closeParen).map(token=>token.value.toLowerCase()).join('');
+                        return args == '' ? 'vector(*,*,*)' : 'vector('+args+')';
                     }
                 }
+                let dim = src[vectPos].value.substring(mnemonics.length);
                 let len = '*';
                 if( '' != dim ) {  
                     let factor = 1; 
@@ -876,6 +877,7 @@ let tree = (function(){
                     }
                 }
                 const fkColumn = concatNames(fk, _id);
+                const fkNotNull = attr != null && (attr.isOption('nn') || attr.isOption('notnull') || attr.indexOf('not')+1 == attr.indexOf('null')) ? ' not null' : '';
                 pad = tab+' '.repeat(this.maxChildNameLen() - fk.length);
                 ret += tab + fkColumn + pad + type;
                 if( refNode.line < this.line || refNode.isMany2One() ) {
@@ -901,7 +903,7 @@ let tree = (function(){
                     }
                     ret += tab + tab+' '.repeat(this.maxChildNameLen()) + 'references '+ddl.objPrefix()+parent+onDelete+notNull+',\n';
                 } else {
-                    ret += ',\n';
+                    ret += fkNotNull+',\n';
                     const fkConstraint = concatNames(concatNames(objName,'_'),fkColumn,'_fk');
                     const alter = 'alter table '+objName+' add constraint '+fkConstraint+' foreign key ('+fkColumn+') references '+ddl.objPrefix()+parent+';\n'
                     if( !ddl.postponedAlters.includes(alter) )

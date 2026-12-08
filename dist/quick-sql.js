@@ -115,9 +115,9 @@ function Ce() {
           var i = 0;
           if (Object.prototype.toString.call(arguments[a]) === "[object String]")
             for (var s = 0; s < arguments[a].length; s++) {
-              for (var d = 0, S = 0; S < arguments[a].length; S++)
-                d = arguments[a].charCodeAt(S) + (d << 6) + (d << 16) - d;
-              i += d;
+              for (var u = 0, M = 0; M < arguments[a].length; M++)
+                u = arguments[a].charCodeAt(M) + (u << 6) + (u << 16) - u;
+              i += u;
             }
           else
             i = arguments[a];
@@ -176,16 +176,16 @@ function Ce() {
           e.fixed && e.precision,
           "Chance: Cannot specify both fixed and precision."
         );
-        var a, i = Math.pow(10, e.fixed), s = D / i, d = -s;
+        var a, i = Math.pow(10, e.fixed), s = D / i, u = -s;
         x(
-          e.min && e.fixed && e.min < d,
-          "Chance: Min specified is out of range with fixed. Min should be, at least, " + d
+          e.min && e.fixed && e.min < u,
+          "Chance: Min specified is out of range with fixed. Min should be, at least, " + u
         ), x(
           e.max && e.fixed && e.max > s,
           "Chance: Max specified is out of range with fixed. Max should be, at most, " + s
-        ), e = o(e, { min: d, max: s }), a = this.integer({ min: e.min * i, max: e.max * i });
-        var S = (a / i).toFixed(e.fixed);
-        return parseFloat(S);
+        ), e = o(e, { min: u, max: s }), a = this.integer({ min: e.min * i, max: e.max * i });
+        var M = (a / i).toFixed(e.fixed);
+        return parseFloat(M);
       }, r.prototype.integer = function(e) {
         return e = o(e, { min: G, max: D }), x(e.min > e.max, "Chance: Min cannot be greater than Max."), Math.floor(this.random() * (e.max - e.min + 1) + e.min);
       }, r.prototype.natural = function(e) {
@@ -193,9 +193,9 @@ function Ce() {
           x(!Array.isArray(e.exclude), "Chance: exclude must be an array.");
           for (var a in e.exclude)
             x(!Number.isInteger(e.exclude[a]), "Chance: exclude must be numbers.");
-          var i = e.min + this.natural({ max: e.max - e.min - e.exclude.length }), s = e.exclude.sort((S, T) => S - T);
-          for (var d in s) {
-            if (i < s[d])
+          var i = e.min + this.natural({ max: e.max - e.min - e.exclude.length }), s = e.exclude.sort((M, T) => M - T);
+          for (var u in s) {
+            if (i < s[u])
               break;
             i++;
           }
@@ -208,8 +208,8 @@ function Ce() {
         if (e.max > a)
           for (var i = a + 2; i <= e.max; ++i)
             this.is_prime(i) && C.primes.push(i);
-        var s = C.primes.filter(function(d) {
-          return d >= e.min && d <= e.max;
+        var s = C.primes.filter(function(u) {
+          return u >= e.min && u <= e.max;
         });
         return this.pick(s);
       }, r.prototype.is_prime = function(e) {
@@ -254,10 +254,10 @@ function Ce() {
           return this.c;
         }
       };
-      function u(e) {
+      function d(e) {
         this.c = e;
       }
-      u.prototype = {
+      d.prototype = {
         replacers: {
           "#": function(e) {
             return e.character({ pool: P });
@@ -276,18 +276,18 @@ function Ce() {
           return a(e);
         }
       };
-      function y(e) {
+      function S(e) {
         for (var a = [], i = "identity", s = 0; s < e.length; s++) {
-          var d = e[s];
+          var u = e[s];
           switch (i) {
             case "escape":
-              a.push(new t(d)), i = "identity";
+              a.push(new t(u)), i = "identity";
               break;
             case "identity":
-              d === "{" ? i = "replace" : d === "\\" ? i = "escape" : a.push(new n(d));
+              u === "{" ? i = "replace" : u === "\\" ? i = "escape" : a.push(new n(u));
               break;
             case "replace":
-              d === "}" ? i = "identity" : a.push(new u(d));
+              u === "}" ? i = "identity" : a.push(new d(u));
               break;
           }
         }
@@ -297,7 +297,7 @@ function Ce() {
         if (!e)
           throw new Error("Template string is required");
         var a = this;
-        return y(e).map(function(i) {
+        return S(e).map(function(i) {
           return i.substitute(a);
         }).join("");
       }, r.prototype.buffer = function(e) {
@@ -317,24 +317,24 @@ function Ce() {
           typeof e != "function",
           "Chance: The first argument must be a function."
         );
-        var s = function(M, z) {
-          return M.indexOf(z) !== -1;
+        var s = function(y, z) {
+          return y.indexOf(z) !== -1;
         };
         i && (s = i.comparator || s);
-        for (var d = [], S = 0, T, m = a * 50, v = k.call(arguments, 2); d.length < a; ) {
-          var A = JSON.parse(JSON.stringify(v));
-          if (T = e.apply(this, A), s(d, T) || (d.push(T), S = 0), ++S > m)
+        for (var u = [], M = 0, T, h = a * 50, A = k.call(arguments, 2); u.length < a; ) {
+          var v = JSON.parse(JSON.stringify(A));
+          if (T = e.apply(this, v), s(u, T) || (u.push(T), M = 0), ++M > h)
             throw new RangeError("Chance: num is likely too large for sample set");
         }
-        return d;
+        return u;
       }, r.prototype.n = function(e, a) {
         x(
           typeof e != "function",
           "Chance: The first argument must be a function."
         ), typeof a > "u" && (a = 1);
-        var i = a, s = [], d = k.call(arguments, 2);
+        var i = a, s = [], u = k.call(arguments, 2);
         for (i = Math.max(0, i), null; i--; null)
-          s.push(e.apply(this, d));
+          s.push(e.apply(this, u));
         return s;
       }, r.prototype.pad = function(e, a, i) {
         return i = i || "0", e = e + "", e.length >= a ? e : new Array(a - e.length + 1).join(i) + e;
@@ -357,36 +357,36 @@ function Ce() {
           return [this.pickone(e)];
         var i = e.slice(0), s = i.length;
         return this.n(function() {
-          var d = this.natural({ max: --s }), S = i[d];
-          return i[d] = i[s], S;
+          var u = this.natural({ max: --s }), M = i[u];
+          return i[u] = i[s], M;
         }, Math.min(s, a));
       }, r.prototype.shuffle = function(e) {
-        for (var a = [], i = 0, s = Number(e.length), d = b(s), S = s - 1, T, m = 0; m < s; m++)
-          T = this.natural({ max: S }), i = d[T], a[m] = e[i], d[T] = d[S], S -= 1;
+        for (var a = [], i = 0, s = Number(e.length), u = b(s), M = s - 1, T, h = 0; h < s; h++)
+          T = this.natural({ max: M }), i = u[T], a[h] = e[i], u[T] = u[M], M -= 1;
         return a;
       }, r.prototype.weighted = function(e, a, i) {
         if (e.length !== a.length)
           throw new RangeError("Chance: Length of array and weights must match");
-        for (var s = 0, d, S = 0; S < a.length; ++S) {
-          if (d = a[S], isNaN(d))
+        for (var s = 0, u, M = 0; M < a.length; ++M) {
+          if (u = a[M], isNaN(u))
             throw new RangeError("Chance: All weights must be numbers");
-          d > 0 && (s += d);
+          u > 0 && (s += u);
         }
         if (s === 0)
           throw new RangeError("Chance: No valid entries in array weights");
-        var T = this.random() * s, m = 0, v = -1, A;
-        for (S = 0; S < a.length; ++S) {
-          if (d = a[S], m += d, d > 0) {
-            if (T <= m) {
-              A = S;
+        var T = this.random() * s, h = 0, A = -1, v;
+        for (M = 0; M < a.length; ++M) {
+          if (u = a[M], h += u, u > 0) {
+            if (T <= h) {
+              v = M;
               break;
             }
-            v = S;
+            A = M;
           }
-          S === a.length - 1 && (A = v);
+          M === a.length - 1 && (v = A);
         }
-        var M = e[A];
-        return i = typeof i > "u" ? !1 : i, i && (e.splice(A, 1), a.splice(A, 1)), M;
+        var y = e[v];
+        return i = typeof i > "u" ? !1 : i, i && (e.splice(v, 1), a.splice(v, 1)), y;
       }, r.prototype.paragraph = function(e) {
         e = o(e);
         var a = e.sentences || this.natural({ min: 3, max: 7 }), i = this.n(this.sentence, a), s = e.linebreak === !0 ? `
@@ -394,13 +394,13 @@ function Ce() {
         return i.join(s);
       }, r.prototype.sentence = function(e) {
         e = o(e);
-        var a = e.words || this.natural({ min: 12, max: 18 }), i = e.punctuation, s, d = this.n(this.word, a);
-        return s = d.join(" "), s = this.capitalize(s), i !== !1 && !/^[.?;!:]$/.test(i) && (i = "."), i && (s += i), s;
+        var a = e.words || this.natural({ min: 12, max: 18 }), i = e.punctuation, s, u = this.n(this.word, a);
+        return s = u.join(" "), s = this.capitalize(s), i !== !1 && !/^[.?;!:]$/.test(i) && (i = "."), i && (s += i), s;
       }, r.prototype.syllable = function(e) {
         e = o(e);
-        for (var a = e.length || this.natural({ min: 2, max: 3 }), i = "bcdfghjklmnprstvwz", s = "aeiou", d = i + s, S = "", T, m = 0; m < a; m++)
-          m === 0 ? T = this.character({ pool: d }) : i.indexOf(T) === -1 ? T = this.character({ pool: i }) : T = this.character({ pool: s }), S += T;
-        return e.capitalize && (S = this.capitalize(S)), S;
+        for (var a = e.length || this.natural({ min: 2, max: 3 }), i = "bcdfghjklmnprstvwz", s = "aeiou", u = i + s, M = "", T, h = 0; h < a; h++)
+          h === 0 ? T = this.character({ pool: u }) : i.indexOf(T) === -1 ? T = this.character({ pool: i }) : T = this.character({ pool: s }), M += T;
+        return e.capitalize && (M = this.capitalize(M)), M;
       }, r.prototype.word = function(e) {
         e = o(e), x(
           e.syllables && e.length,
@@ -457,17 +457,17 @@ function Ce() {
       }, r.prototype.birthday = function(e) {
         var a = this.age(e), i = /* @__PURE__ */ new Date(), s = i.getFullYear();
         if (e && e.type) {
-          var d = /* @__PURE__ */ new Date(), S = /* @__PURE__ */ new Date();
-          d.setFullYear(s - a - 1), S.setFullYear(s - a), e = o(e, {
-            min: d,
-            max: S
+          var u = /* @__PURE__ */ new Date(), M = /* @__PURE__ */ new Date();
+          u.setFullYear(s - a - 1), M.setFullYear(s - a), e = o(e, {
+            min: u,
+            max: M
           });
         } else if (e && (e.minAge !== void 0 || e.maxAge !== void 0)) {
           x(e.minAge < 0, "Chance: MinAge cannot be less than zero."), x(e.minAge > e.maxAge, "Chance: MinAge cannot be greater than MaxAge.");
-          var T = e.minAge !== void 0 ? e.minAge : 0, m = e.maxAge !== void 0 ? e.maxAge : 100, v = new Date(s - m - 1, i.getMonth(), i.getDate()), A = new Date(s - T, i.getMonth(), i.getDate());
-          v.setDate(v.getDate() + 1), A.setDate(A.getDate() + 1), A.setMilliseconds(A.getMilliseconds() - 1), e = o(e, {
-            min: v,
-            max: A
+          var T = e.minAge !== void 0 ? e.minAge : 0, h = e.maxAge !== void 0 ? e.maxAge : 100, A = new Date(s - h - 1, i.getMonth(), i.getDate()), v = new Date(s - T, i.getMonth(), i.getDate());
+          A.setDate(A.getDate() + 1), v.setDate(v.getDate() + 1), v.setMilliseconds(v.getMilliseconds() - 1), e = o(e, {
+            min: A,
+            max: v
           });
         } else
           e = o(e, {
@@ -482,8 +482,8 @@ function Ce() {
         i = 11 - i % 11, i >= 10 && (i = 0);
         var s = i * 2 + a[8] * 3 + a[7] * 4 + a[6] * 5 + a[5] * 6 + a[4] * 7 + a[3] * 8 + a[2] * 9 + a[1] * 10 + a[0] * 11;
         s = 11 - s % 11, s >= 10 && (s = 0);
-        var d = "" + a[0] + a[1] + a[2] + "." + a[3] + a[4] + a[5] + "." + a[6] + a[7] + a[8] + "-" + i + s;
-        return e.formatted ? d : d.replace(/\D/g, "");
+        var u = "" + a[0] + a[1] + a[2] + "." + a[3] + a[4] + a[5] + "." + a[6] + a[7] + a[8] + "-" + i + s;
+        return e.formatted ? u : u.replace(/\D/g, "");
       }, r.prototype.cnpj = function(e) {
         e = o(e, {
           formatted: !0
@@ -492,8 +492,8 @@ function Ce() {
         i = 11 - i % 11, i < 2 && (i = 0);
         var s = i * 2 + a[11] * 3 + a[10] * 4 + a[9] * 5 + a[8] * 6 + a[7] * 7 + a[6] * 8 + a[5] * 9 + a[4] * 2 + a[3] * 3 + a[2] * 4 + a[1] * 5 + a[0] * 6;
         s = 11 - s % 11, s < 2 && (s = 0);
-        var d = "" + a[0] + a[1] + "." + a[2] + a[3] + a[4] + "." + a[5] + a[6] + a[7] + "/" + a[8] + a[9] + a[10] + a[11] + "-" + i + s;
-        return e.formatted ? d : d.replace(/\D/g, "");
+        var u = "" + a[0] + a[1] + "." + a[2] + a[3] + a[4] + "." + a[5] + a[6] + a[7] + "/" + a[8] + a[9] + a[10] + a[11] + "-" + i + s;
+        return e.formatted ? u : u.replace(/\D/g, "");
       }, r.prototype.first = function(e) {
         return e = o(e, { gender: this.gender(), nationality: "en" }), this.pick(this.get("firstNames")[e.gender.toLowerCase()][e.nationality.toLowerCase()]);
       }, r.prototype.profession = function(e) {
@@ -517,32 +517,32 @@ function Ce() {
         }
         return e = e + (10 - parseInt(a.toString().slice(-1))).toString().slice(-1), e;
       }, r.prototype.mrz = function(e) {
-        var a = function(d) {
-          var S = "<ABCDEFGHIJKLMNOPQRSTUVWXYXZ".split(""), T = [7, 3, 1], m = 0;
-          return typeof d != "string" && (d = d.toString()), d.split("").forEach(function(v, A) {
-            var M = S.indexOf(v);
-            M !== -1 ? v = M === 0 ? 0 : M + 9 : v = parseInt(v, 10), v *= T[A % T.length], m += v;
-          }), m % 10;
-        }, i = function(d) {
-          var S = function(m) {
-            return new Array(m + 1).join("<");
+        var a = function(u) {
+          var M = "<ABCDEFGHIJKLMNOPQRSTUVWXYXZ".split(""), T = [7, 3, 1], h = 0;
+          return typeof u != "string" && (u = u.toString()), u.split("").forEach(function(A, v) {
+            var y = M.indexOf(A);
+            y !== -1 ? A = y === 0 ? 0 : y + 9 : A = parseInt(A, 10), A *= T[v % T.length], h += A;
+          }), h % 10;
+        }, i = function(u) {
+          var M = function(h) {
+            return new Array(h + 1).join("<");
           }, T = [
             "P<",
-            d.issuer,
-            d.last.toUpperCase(),
+            u.issuer,
+            u.last.toUpperCase(),
             "<<",
-            d.first.toUpperCase(),
-            S(39 - (d.last.length + d.first.length + 2)),
-            d.passportNumber,
-            a(d.passportNumber),
-            d.nationality,
-            d.dob,
-            a(d.dob),
-            d.gender,
-            d.expiry,
-            a(d.expiry),
-            S(14),
-            a(S(14))
+            u.first.toUpperCase(),
+            M(39 - (u.last.length + u.first.length + 2)),
+            u.passportNumber,
+            a(u.passportNumber),
+            u.nationality,
+            u.dob,
+            a(u.dob),
+            u.gender,
+            u.expiry,
+            a(u.expiry),
+            M(14),
+            a(M(14))
           ].join("");
           return T + a(T.substr(44, 10) + T.substr(57, 7) + T.substr(65, 7));
         }, s = this;
@@ -551,19 +551,19 @@ function Ce() {
           last: this.last(),
           passportNumber: this.integer({ min: 1e8, max: 999999999 }),
           dob: (function() {
-            var d = s.birthday({ type: "adult" });
+            var u = s.birthday({ type: "adult" });
             return [
-              d.getFullYear().toString().substr(2),
-              s.pad(d.getMonth() + 1, 2),
-              s.pad(d.getDate(), 2)
+              u.getFullYear().toString().substr(2),
+              s.pad(u.getMonth() + 1, 2),
+              s.pad(u.getDate(), 2)
             ].join("");
           })(),
           expiry: (function() {
-            var d = /* @__PURE__ */ new Date();
+            var u = /* @__PURE__ */ new Date();
             return [
-              (d.getFullYear() + 5).toString().substr(2),
-              s.pad(d.getMonth() + 1, 2),
-              s.pad(d.getDate(), 2)
+              (u.getFullYear() + 5).toString().substr(2),
+              s.pad(u.getMonth() + 1, 2),
+              s.pad(u.getDate(), 2)
             ].join("");
           })(),
           gender: this.gender() === "Female" ? "F" : "M",
@@ -639,12 +639,12 @@ function Ce() {
         var a = null, i = "//www.gravatar.com/avatar/", s = {
           http: "http",
           https: "https"
-        }, d = {
+        }, u = {
           bmp: "bmp",
           gif: "gif",
           jpg: "jpg",
           png: "png"
-        }, S = {
+        }, M = {
           404: "404",
           // Return 404 if not found
           mm: "mm",
@@ -664,7 +664,7 @@ function Ce() {
           pg: "pg",
           r: "r",
           x: "x"
-        }, m = {
+        }, h = {
           protocol: null,
           email: null,
           fileExtension: null,
@@ -673,27 +673,27 @@ function Ce() {
           rating: null
         };
         if (!e)
-          m.email = this.email(), e = {};
+          h.email = this.email(), e = {};
         else if (typeof e == "string")
-          m.email = e, e = {};
+          h.email = e, e = {};
         else {
           if (typeof e != "object")
             return null;
           if (e.constructor === "Array")
             return null;
         }
-        return m = o(e, m), m.email || (m.email = this.email()), m.protocol = s[m.protocol] ? m.protocol + ":" : "", m.size = parseInt(m.size, 0) ? m.size : "", m.rating = T[m.rating] ? m.rating : "", m.fallback = S[m.fallback] ? m.fallback : "", m.fileExtension = d[m.fileExtension] ? m.fileExtension : "", a = m.protocol + i + this.bimd5.md5(m.email) + (m.fileExtension ? "." + m.fileExtension : "") + (m.size || m.rating || m.fallback ? "?" : "") + (m.size ? "&s=" + m.size.toString() : "") + (m.rating ? "&r=" + m.rating : "") + (m.fallback ? "&d=" + m.fallback : ""), a;
+        return h = o(e, h), h.email || (h.email = this.email()), h.protocol = s[h.protocol] ? h.protocol + ":" : "", h.size = parseInt(h.size, 0) ? h.size : "", h.rating = T[h.rating] ? h.rating : "", h.fallback = M[h.fallback] ? h.fallback : "", h.fileExtension = u[h.fileExtension] ? h.fileExtension : "", a = h.protocol + i + this.bimd5.md5(h.email) + (h.fileExtension ? "." + h.fileExtension : "") + (h.size || h.rating || h.fallback ? "?" : "") + (h.size ? "&s=" + h.size.toString() : "") + (h.rating ? "&r=" + h.rating : "") + (h.fallback ? "&d=" + h.fallback : ""), a;
       }, r.prototype.color = function(e) {
         function a(U, $) {
           return [U, U, U].join($ || "");
         }
         function i(U) {
-          var $ = U ? "rgba" : "rgb", ae = U ? "," + this.floating({ min: W, max: J }) : "", ne = d ? a(this.natural({ min: S, max: T }), ",") : this.natural({ min: A, max: M }) + "," + this.natural({ min: z, max: H }) + "," + this.natural({ max: 255 });
+          var $ = U ? "rgba" : "rgb", ae = U ? "," + this.floating({ min: W, max: J }) : "", ne = u ? a(this.natural({ min: M, max: T }), ",") : this.natural({ min: v, max: y }) + "," + this.natural({ min: z, max: H }) + "," + this.natural({ max: 255 });
           return $ + "(" + ne + ae + ")";
         }
         function s(U, $, ae) {
           var ne = ae ? "#" : "", q = "";
-          return d ? (q = a(this.pad(this.hex({ min: S, max: T }), 2)), e.format === "shorthex" && (q = a(this.hex({ min: 0, max: 15 })))) : e.format === "shorthex" ? q = this.pad(this.hex({ min: Math.floor(m / 16), max: Math.floor(v / 16) }), 1) + this.pad(this.hex({ min: Math.floor(A / 16), max: Math.floor(M / 16) }), 1) + this.pad(this.hex({ min: Math.floor(z / 16), max: Math.floor(H / 16) }), 1) : m !== void 0 || v !== void 0 || A !== void 0 || M !== void 0 || z !== void 0 || H !== void 0 ? q = this.pad(this.hex({ min: m, max: v }), 2) + this.pad(this.hex({ min: A, max: M }), 2) + this.pad(this.hex({ min: z, max: H }), 2) : q = this.pad(this.hex({ min: S, max: T }), 2) + this.pad(this.hex({ min: S, max: T }), 2) + this.pad(this.hex({ min: S, max: T }), 2), ne + q;
+          return u ? (q = a(this.pad(this.hex({ min: M, max: T }), 2)), e.format === "shorthex" && (q = a(this.hex({ min: 0, max: 15 })))) : e.format === "shorthex" ? q = this.pad(this.hex({ min: Math.floor(h / 16), max: Math.floor(A / 16) }), 1) + this.pad(this.hex({ min: Math.floor(v / 16), max: Math.floor(y / 16) }), 1) + this.pad(this.hex({ min: Math.floor(z / 16), max: Math.floor(H / 16) }), 1) : h !== void 0 || A !== void 0 || v !== void 0 || y !== void 0 || z !== void 0 || H !== void 0 ? q = this.pad(this.hex({ min: h, max: A }), 2) + this.pad(this.hex({ min: v, max: y }), 2) + this.pad(this.hex({ min: z, max: H }), 2) : q = this.pad(this.hex({ min: M, max: T }), 2) + this.pad(this.hex({ min: M, max: T }), 2) + this.pad(this.hex({ min: M, max: T }), 2), ne + q;
         }
         e = o(e, {
           format: this.pick(["hex", "shorthex", "rgb", "rgba", "0x", "name"]),
@@ -710,8 +710,8 @@ function Ce() {
           min_alpha: 0,
           max_alpha: 1
         });
-        var d = e.grayscale, S = e.min, T = e.max, m = e.min_red, v = e.max_red, A = e.min_green, M = e.max_green, z = e.min_blue, H = e.max_blue, W = e.min_alpha, J = e.max_alpha;
-        e.min_red === void 0 && (m = S), e.max_red === void 0 && (v = T), e.min_green === void 0 && (A = S), e.max_green === void 0 && (M = T), e.min_blue === void 0 && (z = S), e.max_blue === void 0 && (H = T), e.min_alpha === void 0 && (W = 0), e.max_alpha === void 0 && (J = 1), d && S === 0 && T === 255 && m !== void 0 && v !== void 0 && (S = (m + A + z) / 3, T = (v + M + H) / 3);
+        var u = e.grayscale, M = e.min, T = e.max, h = e.min_red, A = e.max_red, v = e.min_green, y = e.max_green, z = e.min_blue, H = e.max_blue, W = e.min_alpha, J = e.max_alpha;
+        e.min_red === void 0 && (h = M), e.max_red === void 0 && (A = T), e.min_green === void 0 && (v = M), e.max_green === void 0 && (y = T), e.min_blue === void 0 && (z = M), e.max_blue === void 0 && (H = T), e.min_alpha === void 0 && (W = 0), e.max_alpha === void 0 && (J = 1), u && M === 0 && T === 255 && h !== void 0 && A !== void 0 && (M = (h + v + z) / 3, T = (A + y + H) / 3);
         var K;
         if (e.format === "hex")
           K = s.call(this, 2, 6, !0);
@@ -813,8 +813,8 @@ function Ce() {
           e,
           e && e.format && [a, i].includes(e.format.toLowerCase()) ? { min: 0, max: 89, fixed: 4 } : { fixed: 5, min: -90, max: 90, format: s }
         );
-        var d = e.format.toLowerCase();
-        switch ((d === a || d === i) && (x(e.min < 0 || e.min > 89, "Chance: Min specified is out of range. Should be between 0 - 89"), x(e.max < 0 || e.max > 89, "Chance: Max specified is out of range. Should be between 0 - 89"), x(e.fixed > 4, "Chance: Fixed specified should be below or equal to 4")), d) {
+        var u = e.format.toLowerCase();
+        switch ((u === a || u === i) && (x(e.min < 0 || e.min > 89, "Chance: Min specified is out of range. Should be between 0 - 89"), x(e.max < 0 || e.max > 89, "Chance: Max specified is out of range. Should be between 0 - 89"), x(e.fixed > 4, "Chance: Fixed specified should be below or equal to 4")), u) {
           case a:
             return this.integer({ min: e.min, max: e.max }) + "\xB0" + this.floating({ min: 0, max: 59, fixed: e.fixed });
           case i:
@@ -829,8 +829,8 @@ function Ce() {
           e,
           e && e.format && [a, i].includes(e.format.toLowerCase()) ? { min: 0, max: 179, fixed: 4 } : { fixed: 5, min: -180, max: 180, format: s }
         );
-        var d = e.format.toLowerCase();
-        switch ((d === a || d === i) && (x(e.min < 0 || e.min > 179, "Chance: Min specified is out of range. Should be between 0 - 179"), x(e.max < 0 || e.max > 179, "Chance: Max specified is out of range. Should be between 0 - 179"), x(e.fixed > 4, "Chance: Fixed specified should be below or equal to 4")), d) {
+        var u = e.format.toLowerCase();
+        switch ((u === a || u === i) && (x(e.min < 0 || e.min > 179, "Chance: Min specified is out of range. Should be between 0 - 179"), x(e.max < 0 || e.max > 179, "Chance: Max specified is out of range. Should be between 0 - 179"), x(e.fixed > 4, "Chance: Fixed specified should be below or equal to 4")), u) {
           case a:
             return this.integer({ min: e.min, max: e.max }) + "\xB0" + this.floating({ min: 0, max: 59.9999, fixed: e.fixed });
           case i:
@@ -852,10 +852,10 @@ function Ce() {
           mobile: !1,
           exampleNumber: !1
         }), e.formatted || (e.parens = !1);
-        var d;
+        var u;
         switch (e.country) {
           case "fr":
-            e.mobile ? (i = this.pick(["06", "07"]) + a.string({ pool: "0123456789", length: 8 }), d = e.formatted ? i.match(/../g).join(" ") : i) : (i = this.pick([
+            e.mobile ? (i = this.pick(["06", "07"]) + a.string({ pool: "0123456789", length: 8 }), u = e.formatted ? i.match(/../g).join(" ") : i) : (i = this.pick([
               // Valid zone and département codes.
               "01" + this.pick(["30", "34", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "53", "55", "56", "58", "60", "64", "69", "70", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83"]) + a.string({ pool: "0123456789", length: 6 }),
               "02" + this.pick(["14", "18", "22", "23", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "40", "41", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "56", "57", "61", "62", "69", "72", "76", "77", "78", "85", "90", "96", "97", "98", "99"]) + a.string({ pool: "0123456789", length: 6 }),
@@ -863,13 +863,13 @@ function Ce() {
               "04" + this.pick(["11", "13", "15", "20", "22", "26", "27", "30", "32", "34", "37", "42", "43", "44", "50", "56", "57", "63", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "88", "89", "90", "91", "92", "93", "94", "95", "97", "98"]) + a.string({ pool: "0123456789", length: 6 }),
               "05" + this.pick(["08", "16", "17", "19", "24", "31", "32", "33", "34", "35", "40", "45", "46", "47", "49", "53", "55", "56", "57", "58", "59", "61", "62", "63", "64", "65", "67", "79", "81", "82", "86", "87", "90", "94"]) + a.string({ pool: "0123456789", length: 6 }),
               "09" + a.string({ pool: "0123456789", length: 8 })
-            ]), d = e.formatted ? i.match(/../g).join(" ") : i);
+            ]), u = e.formatted ? i.match(/../g).join(" ") : i);
             break;
           case "uk":
             e.mobile ? (i = this.pick([
               { area: "07" + this.pick(["4", "5", "7", "8", "9"]), sections: [2, 6] },
               { area: "07624 ", sections: [6] }
-            ]), d = e.formatted ? s(i) : s(i).replace(" ", "")) : (i = this.pick([
+            ]), u = e.formatted ? s(i) : s(i).replace(" ", "")) : (i = this.pick([
               //valid area codes of major cities/counties followed by random numbers in required format.
               { area: "01" + this.character({ pool: "234569" }) + "1 ", sections: [3, 4] },
               { area: "020 " + this.character({ pool: "378" }), sections: [3, 4] },
@@ -884,7 +884,7 @@ function Ce() {
               { area: "017" + this.pick(["26", "44", "50", "68"]) + " ", sections: [6] },
               { area: "018" + this.pick(["27", "37", "84", "97"]) + " ", sections: [6] },
               { area: "019" + this.pick(["00", "05", "35", "46", "49", "63", "95"]) + " ", sections: [6] }
-            ]), d = e.formatted ? s(i) : s(i).replace(" ", "", "g"));
+            ]), u = e.formatted ? s(i) : s(i).replace(" ", "", "g"));
             break;
           case "za":
             e.mobile ? (i = this.pick([
@@ -894,31 +894,31 @@ function Ce() {
               "071" + this.pick(["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]) + a.string({ pool: "0123456789", length: 6 }),
               "07" + this.pick(["2", "3", "4", "6", "7", "8", "9"]) + a.string({ pool: "0123456789", length: 7 }),
               "08" + this.pick(["0", "1", "2", "3", "4", "5"]) + a.string({ pool: "0123456789", length: 7 })
-            ]), d = e.formatted || i) : (i = this.pick([
+            ]), u = e.formatted || i) : (i = this.pick([
               "01" + this.pick(["0", "1", "2", "3", "4", "5", "6", "7", "8"]) + a.string({ pool: "0123456789", length: 7 }),
               "02" + this.pick(["1", "2", "3", "4", "7", "8"]) + a.string({ pool: "0123456789", length: 7 }),
               "03" + this.pick(["1", "2", "3", "5", "6", "9"]) + a.string({ pool: "0123456789", length: 7 }),
               "04" + this.pick(["1", "2", "3", "4", "5", "6", "7", "8", "9"]) + a.string({ pool: "0123456789", length: 7 }),
               "05" + this.pick(["1", "3", "4", "6", "7", "8"]) + a.string({ pool: "0123456789", length: 7 })
-            ]), d = e.formatted || i);
+            ]), u = e.formatted || i);
             break;
           case "us":
-            var S = this.areacode(e).toString(), T = this.natural({ min: 2, max: 9 }).toString() + this.natural({ min: 0, max: 9 }).toString() + this.natural({ min: 0, max: 9 }).toString(), m = this.natural({ min: 1e3, max: 9999 }).toString();
-            d = e.formatted ? S + " " + T + "-" + m : S + T + m;
+            var M = this.areacode(e).toString(), T = this.natural({ min: 2, max: 9 }).toString() + this.natural({ min: 0, max: 9 }).toString() + this.natural({ min: 0, max: 9 }).toString(), h = this.natural({ min: 1e3, max: 9999 }).toString();
+            u = e.formatted ? M + " " + T + "-" + h : M + T + h;
             break;
           case "br":
-            var v = this.pick(["11", "12", "13", "14", "15", "16", "17", "18", "19", "21", "22", "24", "27", "28", "31", "32", "33", "34", "35", "37", "38", "41", "42", "43", "44", "45", "46", "47", "48", "49", "51", "53", "54", "55", "61", "62", "63", "64", "65", "66", "67", "68", "69", "71", "73", "74", "75", "77", "79", "81", "82", "83", "84", "85", "86", "87", "88", "89", "91", "92", "93", "94", "95", "96", "97", "98", "99"]), A;
-            e.mobile ? A = "9" + a.string({ pool: "0123456789", length: 4 }) : A = this.natural({ min: 2e3, max: 5999 }).toString();
-            var M = a.string({ pool: "0123456789", length: 4 });
-            d = e.formatted ? "(" + v + ") " + A + "-" + M : v + A + M;
+            var A = this.pick(["11", "12", "13", "14", "15", "16", "17", "18", "19", "21", "22", "24", "27", "28", "31", "32", "33", "34", "35", "37", "38", "41", "42", "43", "44", "45", "46", "47", "48", "49", "51", "53", "54", "55", "61", "62", "63", "64", "65", "66", "67", "68", "69", "71", "73", "74", "75", "77", "79", "81", "82", "83", "84", "85", "86", "87", "88", "89", "91", "92", "93", "94", "95", "96", "97", "98", "99"]), v;
+            e.mobile ? v = "9" + a.string({ pool: "0123456789", length: 4 }) : v = this.natural({ min: 2e3, max: 5999 }).toString();
+            var y = a.string({ pool: "0123456789", length: 4 });
+            u = e.formatted ? "(" + A + ") " + v + "-" + y : A + v + y;
             break;
         }
-        return d;
+        return u;
       }, r.prototype.postal = function() {
         var e = this.character({ pool: "XVTSRPNKLMHJGECBA" }), a = e + this.natural({ max: 9 }) + this.character({ alpha: !0, casing: "upper" }), i = this.natural({ max: 9 }) + this.character({ alpha: !0, casing: "upper" }) + this.natural({ max: 9 });
         return a + " " + i;
       }, r.prototype.postcode = function() {
-        var e = this.pick(this.get("postcodeAreas")).code, a = this.natural({ max: 9 }), i = this.bool() ? this.character({ alpha: !0, casing: "upper" }) : "", s = e + a + i, d = this.natural({ max: 9 }), S = this.character({ alpha: !0, casing: "upper" }) + this.character({ alpha: !0, casing: "upper" }), T = d + S;
+        var e = this.pick(this.get("postcodeAreas")).code, a = this.natural({ max: 9 }), i = this.bool() ? this.character({ alpha: !0, casing: "upper" }) : "", s = e + a + i, u = this.natural({ max: 9 }), M = this.character({ alpha: !0, casing: "upper" }) + this.character({ alpha: !0, casing: "upper" }), T = u + M;
         return s + " " + T;
       }, r.prototype.counties = function(e) {
         return e = o(e, { country: "uk" }), this.get("counties")[e.country.toLowerCase()];
@@ -935,8 +935,8 @@ function Ce() {
         var a;
         switch (e.country.toLowerCase()) {
           case "us":
-            var i = this.get("us_states_and_dc"), s = this.get("territories"), d = this.get("armed_forces");
-            a = [], e.us_states_and_dc && (a = a.concat(i)), e.territories && (a = a.concat(s)), e.armed_forces && (a = a.concat(d));
+            var i = this.get("us_states_and_dc"), s = this.get("territories"), u = this.get("armed_forces");
+            a = [], e.us_states_and_dc && (a = a.concat(i)), e.territories && (a = a.concat(s)), e.armed_forces && (a = a.concat(u));
             break;
           case "it":
           case "mx":
@@ -975,15 +975,15 @@ function Ce() {
             american: !0,
             string: !1
           });
-          var s = typeof e.min < "u" ? e.min.getTime() : 1, d = typeof e.max < "u" ? e.max.getTime() : 864e13;
-          i = new Date(this.integer({ min: s, max: d }));
+          var s = typeof e.min < "u" ? e.min.getTime() : 1, u = typeof e.max < "u" ? e.max.getTime() : 864e13;
+          i = new Date(this.integer({ min: s, max: u }));
         } else {
-          var S = this.month({ raw: !0 }), T = S.days;
+          var M = this.month({ raw: !0 }), T = M.days;
           e && e.month && (T = this.get("months")[(e.month % 12 + 12) % 12].days), e = o(e, {
             year: parseInt(this.year(), 10),
             // Necessary to subtract 1 because Date() 0-indexes month but not day or year
             // for some reason.
-            month: S.numeric - 1,
+            month: M.numeric - 1,
             day: this.natural({ min: 1, max: T }),
             hour: this.hour({ twentyfour: !0 }),
             minute: this.minute(),
@@ -1052,8 +1052,8 @@ function Ce() {
       }, r.prototype.currency_pair = function(e) {
         var a = this.unique(this.currency, 2, {
           comparator: function(i, s) {
-            return i.reduce(function(d, S) {
-              return d || S.code === s.code;
+            return i.reduce(function(u, M) {
+              return u || M.code === s.code;
             }, !1);
           }
         });
@@ -1094,22 +1094,22 @@ function Ce() {
         return e = this.pad(e, 7) + this.pad(this.pick(this.provinces({ country: "it" })).code, 3), e + this.luhn_calculate(e);
       }, r.prototype.cf = function(e) {
         e = e || {};
-        var a = e.gender ? e.gender : this.gender(), i = e.first ? e.first : this.first({ gender: a, nationality: "it" }), s = e.last ? e.last : this.last({ nationality: "it" }), d = e.birthday ? e.birthday : this.birthday(), S = e.city ? e.city : this.pickone(["A", "B", "C", "D", "E", "F", "G", "H", "I", "L", "M", "Z"]) + this.pad(this.natural({ max: 999 }), 3), T = [], m = function(M, z) {
+        var a = e.gender ? e.gender : this.gender(), i = e.first ? e.first : this.first({ gender: a, nationality: "it" }), s = e.last ? e.last : this.last({ nationality: "it" }), u = e.birthday ? e.birthday : this.birthday(), M = e.city ? e.city : this.pickone(["A", "B", "C", "D", "E", "F", "G", "H", "I", "L", "M", "Z"]) + this.pad(this.natural({ max: 999 }), 3), T = [], h = function(y, z) {
           var H, W = [];
-          return M.length < 3 ? W = M.split("").concat("XXX".split("")).splice(0, 3) : (H = M.toUpperCase().split("").map(function(J) {
+          return y.length < 3 ? W = y.split("").concat("XXX".split("")).splice(0, 3) : (H = y.toUpperCase().split("").map(function(J) {
             return "BCDFGHJKLMNPRSTVWZ".indexOf(J) !== -1 ? J : void 0;
-          }).join(""), H.length > 3 && (z ? H = H.substr(0, 3) : H = H[0] + H.substr(2, 2)), H.length < 3 && (W = H, H = M.toUpperCase().split("").map(function(J) {
+          }).join(""), H.length > 3 && (z ? H = H.substr(0, 3) : H = H[0] + H.substr(2, 2)), H.length < 3 && (W = H, H = y.toUpperCase().split("").map(function(J) {
             return "AEIOU".indexOf(J) !== -1 ? J : void 0;
           }).join("").substr(0, 3 - W.length)), W = W + H), W;
-        }, v = function(M, z, H) {
+        }, A = function(y, z, H) {
           var W = ["A", "B", "C", "D", "E", "H", "L", "M", "P", "R", "S", "T"];
-          return M.getFullYear().toString().substr(2) + W[M.getMonth()] + H.pad(M.getDate() + (z.toLowerCase() === "female" ? 40 : 0), 2);
-        }, A = function(M) {
+          return y.getFullYear().toString().substr(2) + W[y.getMonth()] + H.pad(y.getDate() + (z.toLowerCase() === "female" ? 40 : 0), 2);
+        }, v = function(y) {
           for (var z = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ", H = "ABCDEFGHIJABCDEFGHIJKLMNOPQRSTUVWXYZ", W = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", J = "BAKPLCQDREVOSFTGUHMINJWZYX", K = 0, U = 0; U < 15; U++)
-            U % 2 !== 0 ? K += W.indexOf(H[z.indexOf(M[U])]) : K += J.indexOf(H[z.indexOf(M[U])]);
+            U % 2 !== 0 ? K += W.indexOf(H[z.indexOf(y[U])]) : K += J.indexOf(H[z.indexOf(y[U])]);
           return W[K % 26];
         };
-        return T = T.concat(m(s, !0), m(i), v(d, a, this), S.toUpperCase().split("")).join(""), T += A(T.toUpperCase()), T.toUpperCase();
+        return T = T.concat(h(s, !0), h(i), A(u, a, this), M.toUpperCase().split("")).join(""), T += v(T.toUpperCase()), T.toUpperCase();
       }, r.prototype.pl_pesel = function() {
         for (var e = this.natural({ min: 1, max: 9999999999 }), a = this.pad(e, 10).split(""), i = 0; i < a.length; i++)
           a[i] = parseInt(a[i]);
@@ -1160,20 +1160,20 @@ function Ce() {
       }, r.prototype.coin = function() {
         return this.bool() ? "heads" : "tails";
       };
-      function h(e) {
+      function m(e) {
         return function() {
           return this.natural(e);
         };
       }
-      r.prototype.d4 = h({ min: 1, max: 4 }), r.prototype.d6 = h({ min: 1, max: 6 }), r.prototype.d8 = h({ min: 1, max: 8 }), r.prototype.d10 = h({ min: 1, max: 10 }), r.prototype.d12 = h({ min: 1, max: 12 }), r.prototype.d20 = h({ min: 1, max: 20 }), r.prototype.d30 = h({ min: 1, max: 30 }), r.prototype.d100 = h({ min: 1, max: 100 }), r.prototype.rpg = function(e, a) {
+      r.prototype.d4 = m({ min: 1, max: 4 }), r.prototype.d6 = m({ min: 1, max: 6 }), r.prototype.d8 = m({ min: 1, max: 8 }), r.prototype.d10 = m({ min: 1, max: 10 }), r.prototype.d12 = m({ min: 1, max: 12 }), r.prototype.d20 = m({ min: 1, max: 20 }), r.prototype.d30 = m({ min: 1, max: 30 }), r.prototype.d100 = m({ min: 1, max: 100 }), r.prototype.rpg = function(e, a) {
         if (a = o(a), e) {
           var i = e.toLowerCase().split("d"), s = [];
           if (i.length !== 2 || !parseInt(i[0], 10) || !parseInt(i[1], 10))
             throw new Error("Chance: Invalid format provided. Please provide #d# where the first # is the number of dice to roll, the second # is the max of each die");
-          for (var d = i[0]; d > 0; d--)
-            s[d - 1] = this.natural({ min: 1, max: i[1] });
-          return typeof a.sum < "u" && a.sum ? s.reduce(function(S, T) {
-            return S + T;
+          for (var u = i[0]; u > 0; u--)
+            s[u - 1] = this.natural({ min: 1, max: i[1] });
+          return typeof a.sum < "u" && a.sum ? s.reduce(function(M, T) {
+            return M + T;
           }) : s;
         } else
           throw new RangeError("Chance: A type of die roll must be included");
@@ -1191,8 +1191,8 @@ function Ce() {
         var a = e.toString(), i = +a.substring(a.length - 1);
         return i === this.luhn_calculate(+a.substring(0, a.length - 1));
       }, r.prototype.luhn_calculate = function(e) {
-        for (var a = e.toString().split("").reverse(), i = 0, s, d = 0, S = a.length; S > d; ++d)
-          s = +a[d], d % 2 === 0 && (s *= 2, s > 9 && (s -= 9)), i += s;
+        for (var a = e.toString().split("").reverse(), i = 0, s, u = 0, M = a.length; M > u; ++u)
+          s = +a[u], u % 2 === 0 && (s *= 2, s > 9 && (s -= 9)), i += s;
         return i * 9 % 10;
       }, r.prototype.md5 = function(e) {
         var a = { str: "", key: null, raw: !1 };
@@ -1210,25 +1210,25 @@ function Ce() {
           throw new Error("A parameter is required to return an md5 hash.");
         return this.bimd5.md5(a.str, a.key, a.raw);
       }, r.prototype.file = function(e) {
-        var a = e || {}, i = "fileExtension", s = Object.keys(this.get("fileExtension")), d, S;
-        if (d = this.word({ length: a.length }), a.extension)
-          return S = a.extension, d + "." + S;
+        var a = e || {}, i = "fileExtension", s = Object.keys(this.get("fileExtension")), u, M;
+        if (u = this.word({ length: a.length }), a.extension)
+          return M = a.extension, u + "." + M;
         if (a.extensions) {
           if (Array.isArray(a.extensions))
-            return S = this.pickone(a.extensions), d + "." + S;
+            return M = this.pickone(a.extensions), u + "." + M;
           if (a.extensions.constructor === Object) {
-            var T = a.extensions, m = Object.keys(T);
-            return S = this.pickone(T[this.pickone(m)]), d + "." + S;
+            var T = a.extensions, h = Object.keys(T);
+            return M = this.pickone(T[this.pickone(h)]), u + "." + M;
           }
           throw new Error("Chance: Extensions must be an Array or Object");
         }
         if (a.fileType) {
-          var v = a.fileType;
-          if (s.indexOf(v) !== -1)
-            return S = this.pickone(this.get(i)[v]), d + "." + S;
+          var A = a.fileType;
+          if (s.indexOf(A) !== -1)
+            return M = this.pickone(this.get(i)[A]), u + "." + M;
           throw new RangeError("Chance: Expect file type value to be 'raster', 'vector', '3d' or 'document'");
         }
-        return S = this.pickone(this.get(i)[this.pickone(s)]), d + "." + S;
+        return M = this.pickone(this.get(i)[this.pickone(s)]), u + "." + M;
       }, r.prototype.fileWithContent = function(e) {
         var a = e || {}, i = "fileName" in a ? a.fileName : this.file().split(".")[0];
         if (i += "." + ("fileExtension" in a ? a.fileExtension : this.file().split(".")[1]), typeof a.fileSize != "number")
@@ -10778,8 +10778,8 @@ function Ce() {
         return a;
       };
       function R(e, a) {
-        for (var i = L(e), s, d = 0, S = i.length; d < S; d++)
-          s = i[d], a[s] = e[s] || a[s];
+        for (var i = L(e), s, u = 0, M = i.length; u < M; u++)
+          s = i[u], a[s] = e[s] || a[s];
       }
       function w(e, a) {
         for (var i = 0, s = e.length; i < s; i++)
@@ -10807,11 +10807,11 @@ function Ce() {
           "Chance: Standard deviation (dev) must be a number"
         ), e.pool.length > 0)
           return this.normal_pool(e);
-        var a, i, s, d, S = e.mean, T = e.dev;
+        var a, i, s, u, M = e.mean, T = e.dev;
         do
           i = this.random() * 2 - 1, s = this.random() * 2 - 1, a = i * i + s * s;
         while (a >= 1);
-        return d = i * Math.sqrt(-2 * Math.log(a) / a), T * d + S;
+        return u = i * Math.sqrt(-2 * Math.log(a) / a), T * u + M;
       }, r.prototype.normal_pool = function(e) {
         var a = 0;
         do {
@@ -10861,11 +10861,11 @@ function Ce() {
         for (this.mt[0] = e >>> 0, this.mti = 1; this.mti < this.N; this.mti++)
           e = this.mt[this.mti - 1] ^ this.mt[this.mti - 1] >>> 30, this.mt[this.mti] = (((e & 4294901760) >>> 16) * 1812433253 << 16) + (e & 65535) * 1812433253 + this.mti, this.mt[this.mti] >>>= 0;
       }, O.prototype.init_by_array = function(e, a) {
-        var i = 1, s = 0, d, S;
-        for (this.init_genrand(19650218), d = this.N > a ? this.N : a; d; d--)
-          S = this.mt[i - 1] ^ this.mt[i - 1] >>> 30, this.mt[i] = (this.mt[i] ^ (((S & 4294901760) >>> 16) * 1664525 << 16) + (S & 65535) * 1664525) + e[s] + s, this.mt[i] >>>= 0, i++, s++, i >= this.N && (this.mt[0] = this.mt[this.N - 1], i = 1), s >= a && (s = 0);
-        for (d = this.N - 1; d; d--)
-          S = this.mt[i - 1] ^ this.mt[i - 1] >>> 30, this.mt[i] = (this.mt[i] ^ (((S & 4294901760) >>> 16) * 1566083941 << 16) + (S & 65535) * 1566083941) - i, this.mt[i] >>>= 0, i++, i >= this.N && (this.mt[0] = this.mt[this.N - 1], i = 1);
+        var i = 1, s = 0, u, M;
+        for (this.init_genrand(19650218), u = this.N > a ? this.N : a; u; u--)
+          M = this.mt[i - 1] ^ this.mt[i - 1] >>> 30, this.mt[i] = (this.mt[i] ^ (((M & 4294901760) >>> 16) * 1664525 << 16) + (M & 65535) * 1664525) + e[s] + s, this.mt[i] >>>= 0, i++, s++, i >= this.N && (this.mt[0] = this.mt[this.N - 1], i = 1), s >= a && (s = 0);
+        for (u = this.N - 1; u; u--)
+          M = this.mt[i - 1] ^ this.mt[i - 1] >>> 30, this.mt[i] = (this.mt[i] ^ (((M & 4294901760) >>> 16) * 1566083941 << 16) + (M & 65535) * 1566083941) - i, this.mt[i] >>>= 0, i++, i >= this.N && (this.mt[0] = this.mt[this.N - 1], i = 1);
         this.mt[0] = 2147483648;
       }, O.prototype.genrand_int32 = function() {
         var e, a = new Array(0, this.MATRIX_A);
@@ -10893,26 +10893,26 @@ function Ce() {
       var E = function() {
       };
       E.prototype.VERSION = "1.0.1", E.prototype.safe_add = function(a, i) {
-        var s = (a & 65535) + (i & 65535), d = (a >> 16) + (i >> 16) + (s >> 16);
-        return d << 16 | s & 65535;
+        var s = (a & 65535) + (i & 65535), u = (a >> 16) + (i >> 16) + (s >> 16);
+        return u << 16 | s & 65535;
       }, E.prototype.bit_roll = function(e, a) {
         return e << a | e >>> 32 - a;
-      }, E.prototype.md5_cmn = function(e, a, i, s, d, S) {
-        return this.safe_add(this.bit_roll(this.safe_add(this.safe_add(a, e), this.safe_add(s, S)), d), i);
-      }, E.prototype.md5_ff = function(e, a, i, s, d, S, T) {
-        return this.md5_cmn(a & i | ~a & s, e, a, d, S, T);
-      }, E.prototype.md5_gg = function(e, a, i, s, d, S, T) {
-        return this.md5_cmn(a & s | i & ~s, e, a, d, S, T);
-      }, E.prototype.md5_hh = function(e, a, i, s, d, S, T) {
-        return this.md5_cmn(a ^ i ^ s, e, a, d, S, T);
-      }, E.prototype.md5_ii = function(e, a, i, s, d, S, T) {
-        return this.md5_cmn(i ^ (a | ~s), e, a, d, S, T);
+      }, E.prototype.md5_cmn = function(e, a, i, s, u, M) {
+        return this.safe_add(this.bit_roll(this.safe_add(this.safe_add(a, e), this.safe_add(s, M)), u), i);
+      }, E.prototype.md5_ff = function(e, a, i, s, u, M, T) {
+        return this.md5_cmn(a & i | ~a & s, e, a, u, M, T);
+      }, E.prototype.md5_gg = function(e, a, i, s, u, M, T) {
+        return this.md5_cmn(a & s | i & ~s, e, a, u, M, T);
+      }, E.prototype.md5_hh = function(e, a, i, s, u, M, T) {
+        return this.md5_cmn(a ^ i ^ s, e, a, u, M, T);
+      }, E.prototype.md5_ii = function(e, a, i, s, u, M, T) {
+        return this.md5_cmn(i ^ (a | ~s), e, a, u, M, T);
       }, E.prototype.binl_md5 = function(e, a) {
         e[a >> 5] |= 128 << a % 32, e[(a + 64 >>> 9 << 4) + 14] = a;
-        var i, s, d, S, T, m = 1732584193, v = -271733879, A = -1732584194, M = 271733878;
+        var i, s, u, M, T, h = 1732584193, A = -271733879, v = -1732584194, y = 271733878;
         for (i = 0; i < e.length; i += 16)
-          s = m, d = v, S = A, T = M, m = this.md5_ff(m, v, A, M, e[i], 7, -680876936), M = this.md5_ff(M, m, v, A, e[i + 1], 12, -389564586), A = this.md5_ff(A, M, m, v, e[i + 2], 17, 606105819), v = this.md5_ff(v, A, M, m, e[i + 3], 22, -1044525330), m = this.md5_ff(m, v, A, M, e[i + 4], 7, -176418897), M = this.md5_ff(M, m, v, A, e[i + 5], 12, 1200080426), A = this.md5_ff(A, M, m, v, e[i + 6], 17, -1473231341), v = this.md5_ff(v, A, M, m, e[i + 7], 22, -45705983), m = this.md5_ff(m, v, A, M, e[i + 8], 7, 1770035416), M = this.md5_ff(M, m, v, A, e[i + 9], 12, -1958414417), A = this.md5_ff(A, M, m, v, e[i + 10], 17, -42063), v = this.md5_ff(v, A, M, m, e[i + 11], 22, -1990404162), m = this.md5_ff(m, v, A, M, e[i + 12], 7, 1804603682), M = this.md5_ff(M, m, v, A, e[i + 13], 12, -40341101), A = this.md5_ff(A, M, m, v, e[i + 14], 17, -1502002290), v = this.md5_ff(v, A, M, m, e[i + 15], 22, 1236535329), m = this.md5_gg(m, v, A, M, e[i + 1], 5, -165796510), M = this.md5_gg(M, m, v, A, e[i + 6], 9, -1069501632), A = this.md5_gg(A, M, m, v, e[i + 11], 14, 643717713), v = this.md5_gg(v, A, M, m, e[i], 20, -373897302), m = this.md5_gg(m, v, A, M, e[i + 5], 5, -701558691), M = this.md5_gg(M, m, v, A, e[i + 10], 9, 38016083), A = this.md5_gg(A, M, m, v, e[i + 15], 14, -660478335), v = this.md5_gg(v, A, M, m, e[i + 4], 20, -405537848), m = this.md5_gg(m, v, A, M, e[i + 9], 5, 568446438), M = this.md5_gg(M, m, v, A, e[i + 14], 9, -1019803690), A = this.md5_gg(A, M, m, v, e[i + 3], 14, -187363961), v = this.md5_gg(v, A, M, m, e[i + 8], 20, 1163531501), m = this.md5_gg(m, v, A, M, e[i + 13], 5, -1444681467), M = this.md5_gg(M, m, v, A, e[i + 2], 9, -51403784), A = this.md5_gg(A, M, m, v, e[i + 7], 14, 1735328473), v = this.md5_gg(v, A, M, m, e[i + 12], 20, -1926607734), m = this.md5_hh(m, v, A, M, e[i + 5], 4, -378558), M = this.md5_hh(M, m, v, A, e[i + 8], 11, -2022574463), A = this.md5_hh(A, M, m, v, e[i + 11], 16, 1839030562), v = this.md5_hh(v, A, M, m, e[i + 14], 23, -35309556), m = this.md5_hh(m, v, A, M, e[i + 1], 4, -1530992060), M = this.md5_hh(M, m, v, A, e[i + 4], 11, 1272893353), A = this.md5_hh(A, M, m, v, e[i + 7], 16, -155497632), v = this.md5_hh(v, A, M, m, e[i + 10], 23, -1094730640), m = this.md5_hh(m, v, A, M, e[i + 13], 4, 681279174), M = this.md5_hh(M, m, v, A, e[i], 11, -358537222), A = this.md5_hh(A, M, m, v, e[i + 3], 16, -722521979), v = this.md5_hh(v, A, M, m, e[i + 6], 23, 76029189), m = this.md5_hh(m, v, A, M, e[i + 9], 4, -640364487), M = this.md5_hh(M, m, v, A, e[i + 12], 11, -421815835), A = this.md5_hh(A, M, m, v, e[i + 15], 16, 530742520), v = this.md5_hh(v, A, M, m, e[i + 2], 23, -995338651), m = this.md5_ii(m, v, A, M, e[i], 6, -198630844), M = this.md5_ii(M, m, v, A, e[i + 7], 10, 1126891415), A = this.md5_ii(A, M, m, v, e[i + 14], 15, -1416354905), v = this.md5_ii(v, A, M, m, e[i + 5], 21, -57434055), m = this.md5_ii(m, v, A, M, e[i + 12], 6, 1700485571), M = this.md5_ii(M, m, v, A, e[i + 3], 10, -1894986606), A = this.md5_ii(A, M, m, v, e[i + 10], 15, -1051523), v = this.md5_ii(v, A, M, m, e[i + 1], 21, -2054922799), m = this.md5_ii(m, v, A, M, e[i + 8], 6, 1873313359), M = this.md5_ii(M, m, v, A, e[i + 15], 10, -30611744), A = this.md5_ii(A, M, m, v, e[i + 6], 15, -1560198380), v = this.md5_ii(v, A, M, m, e[i + 13], 21, 1309151649), m = this.md5_ii(m, v, A, M, e[i + 4], 6, -145523070), M = this.md5_ii(M, m, v, A, e[i + 11], 10, -1120210379), A = this.md5_ii(A, M, m, v, e[i + 2], 15, 718787259), v = this.md5_ii(v, A, M, m, e[i + 9], 21, -343485551), m = this.safe_add(m, s), v = this.safe_add(v, d), A = this.safe_add(A, S), M = this.safe_add(M, T);
-        return [m, v, A, M];
+          s = h, u = A, M = v, T = y, h = this.md5_ff(h, A, v, y, e[i], 7, -680876936), y = this.md5_ff(y, h, A, v, e[i + 1], 12, -389564586), v = this.md5_ff(v, y, h, A, e[i + 2], 17, 606105819), A = this.md5_ff(A, v, y, h, e[i + 3], 22, -1044525330), h = this.md5_ff(h, A, v, y, e[i + 4], 7, -176418897), y = this.md5_ff(y, h, A, v, e[i + 5], 12, 1200080426), v = this.md5_ff(v, y, h, A, e[i + 6], 17, -1473231341), A = this.md5_ff(A, v, y, h, e[i + 7], 22, -45705983), h = this.md5_ff(h, A, v, y, e[i + 8], 7, 1770035416), y = this.md5_ff(y, h, A, v, e[i + 9], 12, -1958414417), v = this.md5_ff(v, y, h, A, e[i + 10], 17, -42063), A = this.md5_ff(A, v, y, h, e[i + 11], 22, -1990404162), h = this.md5_ff(h, A, v, y, e[i + 12], 7, 1804603682), y = this.md5_ff(y, h, A, v, e[i + 13], 12, -40341101), v = this.md5_ff(v, y, h, A, e[i + 14], 17, -1502002290), A = this.md5_ff(A, v, y, h, e[i + 15], 22, 1236535329), h = this.md5_gg(h, A, v, y, e[i + 1], 5, -165796510), y = this.md5_gg(y, h, A, v, e[i + 6], 9, -1069501632), v = this.md5_gg(v, y, h, A, e[i + 11], 14, 643717713), A = this.md5_gg(A, v, y, h, e[i], 20, -373897302), h = this.md5_gg(h, A, v, y, e[i + 5], 5, -701558691), y = this.md5_gg(y, h, A, v, e[i + 10], 9, 38016083), v = this.md5_gg(v, y, h, A, e[i + 15], 14, -660478335), A = this.md5_gg(A, v, y, h, e[i + 4], 20, -405537848), h = this.md5_gg(h, A, v, y, e[i + 9], 5, 568446438), y = this.md5_gg(y, h, A, v, e[i + 14], 9, -1019803690), v = this.md5_gg(v, y, h, A, e[i + 3], 14, -187363961), A = this.md5_gg(A, v, y, h, e[i + 8], 20, 1163531501), h = this.md5_gg(h, A, v, y, e[i + 13], 5, -1444681467), y = this.md5_gg(y, h, A, v, e[i + 2], 9, -51403784), v = this.md5_gg(v, y, h, A, e[i + 7], 14, 1735328473), A = this.md5_gg(A, v, y, h, e[i + 12], 20, -1926607734), h = this.md5_hh(h, A, v, y, e[i + 5], 4, -378558), y = this.md5_hh(y, h, A, v, e[i + 8], 11, -2022574463), v = this.md5_hh(v, y, h, A, e[i + 11], 16, 1839030562), A = this.md5_hh(A, v, y, h, e[i + 14], 23, -35309556), h = this.md5_hh(h, A, v, y, e[i + 1], 4, -1530992060), y = this.md5_hh(y, h, A, v, e[i + 4], 11, 1272893353), v = this.md5_hh(v, y, h, A, e[i + 7], 16, -155497632), A = this.md5_hh(A, v, y, h, e[i + 10], 23, -1094730640), h = this.md5_hh(h, A, v, y, e[i + 13], 4, 681279174), y = this.md5_hh(y, h, A, v, e[i], 11, -358537222), v = this.md5_hh(v, y, h, A, e[i + 3], 16, -722521979), A = this.md5_hh(A, v, y, h, e[i + 6], 23, 76029189), h = this.md5_hh(h, A, v, y, e[i + 9], 4, -640364487), y = this.md5_hh(y, h, A, v, e[i + 12], 11, -421815835), v = this.md5_hh(v, y, h, A, e[i + 15], 16, 530742520), A = this.md5_hh(A, v, y, h, e[i + 2], 23, -995338651), h = this.md5_ii(h, A, v, y, e[i], 6, -198630844), y = this.md5_ii(y, h, A, v, e[i + 7], 10, 1126891415), v = this.md5_ii(v, y, h, A, e[i + 14], 15, -1416354905), A = this.md5_ii(A, v, y, h, e[i + 5], 21, -57434055), h = this.md5_ii(h, A, v, y, e[i + 12], 6, 1700485571), y = this.md5_ii(y, h, A, v, e[i + 3], 10, -1894986606), v = this.md5_ii(v, y, h, A, e[i + 10], 15, -1051523), A = this.md5_ii(A, v, y, h, e[i + 1], 21, -2054922799), h = this.md5_ii(h, A, v, y, e[i + 8], 6, 1873313359), y = this.md5_ii(y, h, A, v, e[i + 15], 10, -30611744), v = this.md5_ii(v, y, h, A, e[i + 6], 15, -1560198380), A = this.md5_ii(A, v, y, h, e[i + 13], 21, 1309151649), h = this.md5_ii(h, A, v, y, e[i + 4], 6, -145523070), y = this.md5_ii(y, h, A, v, e[i + 11], 10, -1120210379), v = this.md5_ii(v, y, h, A, e[i + 2], 15, 718787259), A = this.md5_ii(A, v, y, h, e[i + 9], 21, -343485551), h = this.safe_add(h, s), A = this.safe_add(A, u), v = this.safe_add(v, M), y = this.safe_add(y, T);
+        return [h, A, v, y];
       }, E.prototype.binl2rstr = function(e) {
         var a, i = "";
         for (a = 0; a < e.length * 32; a += 8)
@@ -10928,14 +10928,14 @@ function Ce() {
       }, E.prototype.rstr_md5 = function(e) {
         return this.binl2rstr(this.binl_md5(this.rstr2binl(e), e.length * 8));
       }, E.prototype.rstr_hmac_md5 = function(e, a) {
-        var i, s = this.rstr2binl(e), d = [], S = [], T;
-        for (d[15] = S[15] = void 0, s.length > 16 && (s = this.binl_md5(s, e.length * 8)), i = 0; i < 16; i += 1)
-          d[i] = s[i] ^ 909522486, S[i] = s[i] ^ 1549556828;
-        return T = this.binl_md5(d.concat(this.rstr2binl(a)), 512 + a.length * 8), this.binl2rstr(this.binl_md5(S.concat(T), 640));
+        var i, s = this.rstr2binl(e), u = [], M = [], T;
+        for (u[15] = M[15] = void 0, s.length > 16 && (s = this.binl_md5(s, e.length * 8)), i = 0; i < 16; i += 1)
+          u[i] = s[i] ^ 909522486, M[i] = s[i] ^ 1549556828;
+        return T = this.binl_md5(u.concat(this.rstr2binl(a)), 512 + a.length * 8), this.binl2rstr(this.binl_md5(M.concat(T), 640));
       }, E.prototype.rstr2hex = function(e) {
-        var a = "0123456789abcdef", i = "", s, d;
-        for (d = 0; d < e.length; d += 1)
-          s = e.charCodeAt(d), i += a.charAt(s >>> 4 & 15) + a.charAt(s & 15);
+        var a = "0123456789abcdef", i = "", s, u;
+        for (u = 0; u < e.length; u += 1)
+          s = e.charCodeAt(u), i += a.charAt(s >>> 4 & 15) + a.charAt(s & 15);
         return i;
       }, E.prototype.str2rstr_utf8 = function(e) {
         return unescape(encodeURIComponent(e));
@@ -11087,8 +11087,8 @@ var re = /* @__PURE__ */ (function() {
             D(n, p, o - n.length, b) || (n.charAt(n.length - 1) == "K" || n.charAt(n.length - 1) == "k" || n.charAt(n.length - 1) == "M" || n.charAt(n.length - 1) == "m" || n.charAt(n.length - 1) == "G" || n.charAt(n.length - 1) == "g" || n.charAt(n.length - 1) == "T" || n.charAt(n.length - 1) == "t" || n.charAt(n.length - 1) == "P" || n.charAt(n.length - 1) == "p" || n.charAt(n.length - 1) == "E" || n.charAt(n.length - 1) == "e" ? (p.push(new f(n.substring(0, n.length - 1), o - n.length, o - 1, "constant.numeric", b, x)), p.push(new f(n.substring(n.length - 1), o - 1, o, "constant.numeric", b, x))) : p.push(new f(n, o - n.length, o, "constant.numeric", b, x)));
             continue;
           }
-          var u = "identifier";
-          l + 1 < r.length && r[l + 1], p.push(new f(n, o - n.length, o, u, b, x));
+          var d = "identifier";
+          l + 1 < r.length && r[l + 1], p.push(new f(n, o - n.length, o, d, b, x));
         }
       }
     }
@@ -11354,25 +11354,25 @@ let ue = (function() {
     }, this.maxChildNameLen = function() {
       var l = 2;
       if ((f.optionEQvalue("rowkey", !0) || this.isOption("rowkey")) && (l = 7), (f.optionEQvalue("Row Version Number", "yes") || this.isOption("rowversion")) && (l = 11), f.optionEQvalue("Audit Columns", "yes") || this.isOption("auditcols") || this.isOption("audit", "col") || this.isOption("audit", "cols") || this.isOption("audit", "columns")) {
-        let h = f.getOptionValue("createdcol").length;
-        l < h && (l = h), h = f.getOptionValue("createdbycol").length, l < h && (l = h), h = f.getOptionValue("updatedcol").length, l < h && (l = h), h = f.getOptionValue("updatedbycol").length, l < h && (l = h);
+        let m = f.getOptionValue("createdcol").length;
+        l < m && (l = m), m = f.getOptionValue("createdbycol").length, l < m && (l = m), m = f.getOptionValue("updatedcol").length, l < m && (l = m), m = f.getOptionValue("updatedbycol").length, l < m && (l = m);
       }
       if (this.fks != null)
         for (var n in this.fks) {
           var t = n.length;
-          let h = f.find(n);
-          h != null && h.isMany2One() && (t += 3), l < t && (l = t);
+          let m = f.find(n);
+          m != null && m.isMany2One() && (t += 3), l < t && (l = t);
         }
-      for (var u = 0; u < this.children.length; u++) {
-        let h = this.children[u];
-        if (0 < h.children.length)
+      for (var d = 0; d < this.children.length; d++) {
+        let m = this.children[d];
+        if (0 < m.children.length)
           continue;
-        let C = h.parseName().length;
-        0 < h.indexOf("file") && (C += 9), l < C && (l = C);
+        let C = m.parseName().length;
+        0 < m.indexOf("file") && (C += 9), l < C && (l = C);
       }
-      var y = f.additionalColumns();
-      for (let h in y) {
-        let C = h.length;
+      var S = f.additionalColumns();
+      for (let m in S) {
+        let C = m.length;
         l < C && (l = C);
       }
       return l;
@@ -11403,22 +11403,22 @@ let ue = (function() {
       if (n < 2 || this.src[n - 1].value != "/")
         return null;
       let t = "";
-      for (let u = n + 1; u < this.src.length && this.src[u].value != "/" && this.src[u].value != "["; u++)
-        t += this.src[u].value;
+      for (let d = n + 1; d < this.src.length && this.src[d].value != "/" && this.src[d].value != "["; d++)
+        t += this.src[d].value;
       return t;
     }, this.sugarcoatName = function(l, n) {
       let t = "";
       this.children.length == 0 && this.parent != null && this.parent.colprefix != null && (t = this.parent.colprefix + "_");
-      let u = "", y = "_";
+      let d = "", S = "_";
       for (let C = l; C < n; C++) {
         const B = this.src[C].value, L = '"' + B + '"';
         if (this.src[C].type != "constant.numeric" && B != Q(L))
-          return u = this.content.substring(this.src[l].begin, this.src[n - 1].end), this.parsedName = t + ce(Q(u)), this.parsedName;
+          return d = this.content.substring(this.src[l].begin, this.src[n - 1].end), this.parsedName = t + ce(Q(d)), this.parsedName;
       }
       for (let C = l; C < n; C++)
-        l < C && (u += y), u += this.src[C].value;
-      var h = u.charAt(0);
-      return h >= "0" && h <= "9" && (u = "x" + u), this.parsedName = t + ce(Q(u)), this.parsedName;
+        l < C && (d += S), d += this.src[C].value;
+      var m = d.charAt(0);
+      return m >= "0" && m <= "9" && (d = "x" + d), this.parsedName = t + ce(Q(d)), this.parsedName;
     }, this.src = Z(this.content, !1, !0, "`");
     const x = this.getOptionValue("colprefix");
     x != null && (this.colprefix = x), this.parsedName = null, this.parseName = function() {
@@ -11426,21 +11426,21 @@ let ue = (function() {
         return this.parsedName;
       let l = 0, n = this.src[0].value;
       (n == ">" || n == "<") && (n = this.src[1].value, l = 1);
-      const t = n.indexOf('"'), u = n.indexOf('"', t + 1);
-      if (0 <= t && t < u)
-        return n.substring(t, u + 1);
+      const t = n.indexOf('"'), d = n.indexOf('"', t + 1);
+      if (0 <= t && t < d)
+        return n.substring(t, d + 1);
       if (this.src[0].value == "view")
         return this.src[1].value;
       if (1 < this.src.length && this.src[1].value == "=")
         return this.src[0].value;
-      let y = this.src.length, h = this.indexOf("/");
-      0 < h && (y = h), h = this.indexOf("["), 0 < h && (y = h);
+      let S = this.src.length, m = this.indexOf("/");
+      0 < m && (S = m), m = this.indexOf("["), 0 < m && (S = m);
       for (let C = 0; C < N.length; C++) {
         let B = this.indexOf(N[C]);
-        if (B < 0 && (B = this.indexOf(N[C], !0)), 0 < B && B < y)
-          return y = B, this.sugarcoatName(l, y);
+        if (B < 0 && (B = this.indexOf(N[C], !0)), 0 < B && B < S)
+          return S = B, this.sugarcoatName(l, S);
       }
-      for (let C = l; C < y; C++) {
+      for (let C = l; C < S; C++) {
         const B = this.src[C].value.toLowerCase();
         if (B.charAt(0) == "v" && B.charAt(1) == "c") {
           if (B.charAt(2) == "(")
@@ -11449,7 +11449,7 @@ let ue = (function() {
             return this.sugarcoatName(l, C);
         }
       }
-      return this.sugarcoatName(l, y);
+      return this.sugarcoatName(l, S);
     }, this.parseType = function(l) {
       if (this.children != null && 0 < this.children.length)
         return "table";
@@ -11458,53 +11458,53 @@ let ue = (function() {
         return "view";
       if (this.parent == null)
         return "table";
-      var t = f.semantics(), u = 4e3;
-      (n[0].value.endsWith("_name") || n[0].value.startsWith("name") || n[0].value.startsWith("email")) && (u = f.getOptionValue("namelen"));
-      const y = this.indexOf("vc", !0);
-      if (0 < y) {
-        n[y].begin, n[y].end;
-        let E = n[y].value.substring(2);
-        E == "" && this.indexOf("(") == y + 1 && (E = n[y + 2].value), E != "" && (u = parseInt(E)), n[y].value.endsWith("k") && (u < 32 ? u = u * 1024 : u = u * 1024 - 1);
+      var t = f.semantics(), d = 4e3;
+      (n[0].value.endsWith("_name") || n[0].value.startsWith("name") || n[0].value.startsWith("email")) && (d = f.getOptionValue("namelen"));
+      const S = this.indexOf("vc", !0);
+      if (0 < S) {
+        n[S].begin, n[S].end;
+        let E = n[S].value.substring(2);
+        E == "" && this.indexOf("(") == S + 1 && (E = n[S + 2].value), E != "" && (d = parseInt(E)), n[S].value.endsWith("k") && (d < 32 ? d = d * 1024 : d = d * 1024 - 1);
       }
-      var h = "varchar2(" + u + t + ")";
-      l == "plsql" && (h = "varchar2"), n[0].value.endsWith("_id") && y < 0 && this.indexOf("date") < 0 && (h = "number"), n[1] && n[1].value == "id" && (h = "number"), n[0].value == "quantity" && (h = "number"), n[0].value.endsWith("_number") && (h = "number"), n[0].value.endsWith("id") && y < 0 && this.indexOf("/") + 1 == this.indexOf("pk") && (h = "number"), this.occursBeforeOption("int", !0) && (h = "integer"), 0 < y && (h = "varchar2(" + u + t + ")", l == "plsql" && (h = "varchar2"));
+      var m = "varchar2(" + d + t + ")";
+      l == "plsql" && (m = "varchar2"), n[0].value.endsWith("_id") && S < 0 && this.indexOf("date") < 0 && (m = "number"), n[1] && n[1].value == "id" && (m = "number"), n[0].value == "quantity" && (m = "number"), n[0].value.endsWith("_number") && (m = "number"), n[0].value.endsWith("id") && S < 0 && this.indexOf("/") + 1 == this.indexOf("pk") && (m = "number"), this.occursBeforeOption("int", !0) && (m = "integer"), 0 < S && (m = "varchar2(" + d + t + ")", l == "plsql" && (m = "varchar2"));
       const C = this.vectorType("vector");
       if (C != null)
-        h = C;
+        m = C;
       else {
         const E = this.vectorType("vect");
-        E != null && (h = E);
+        E != null && (m = E);
       }
       const B = _(o.parseName(), "_", this.parseName());
       this.isOption("default");
       let L = "";
-      (n[0].value.endsWith("_yn") || n[0].value.startsWith("is_")) && (h = "varchar2(1" + f.semantics() + ")", L = `
+      (n[0].value.endsWith("_yn") || n[0].value.startsWith("is_")) && (m = "varchar2(1" + f.semantics() + ")", L = `
 ` + c + c + " ".repeat(o.maxChildNameLen()) + "constraint " + _(f.objPrefix(), B) + " check (" + this.parseName() + " in ('Y','N'))");
       for (let E in G)
         if (0 < this.indexOf(G[E])) {
-          h = "varchar2(1" + f.semantics() + ")", L = `
+          m = "varchar2(1" + f.semantics() + ")", L = `
 ` + c + c + " ".repeat(o.maxChildNameLen()) + "constraint " + _(f.objPrefix(), B) + " check (" + this.parseName() + " in ('Y','N'))";
           break;
         }
       const R = f.getOptionValue("db");
-      L != "" && (f.getOptionValue("boolean") == "native" || f.getOptionValue("boolean") != "yn" && 0 < R.length && 23 <= pe(R)) && (L = "", h = "boolean"), this.indexOf("phone_number") == 0 && (h = "number");
+      L != "" && (f.getOptionValue("boolean") == "native" || f.getOptionValue("boolean") != "yn" && 0 < R.length && 23 <= pe(R)) && (L = "", m = "boolean"), this.indexOf("phone_number") == 0 && (m = "number");
       let w = this.indexOf("num", !0);
-      0 < w && (h = "number");
+      0 < w && (m = "number");
       let F = this.indexOf(")");
-      if (0 < w && 0 < F && (h += this.content.toLowerCase().substring(n[w + 1].begin, n[F].end)), (0 <= this.indexOf("date") || this.indexOf("hiredate") == 0 || n[0].value.endsWith("_date") || n[0].value.startsWith("date_of_") || 1 < n.length && n[1].value == "d" || n[0].value.startsWith("created") || n[0].value.startsWith("updated")) && (h = f.getOptionValue("Date Data Type").toLowerCase()), y < 0 && (this.occursBeforeOption("clob") && (h = "clob"), (this.occursBeforeOption("blob") || this.occursBeforeOption("file")) && (h = "blob"), this.occursBeforeOption("json") && (h = "clob check (" + this.parseName() + " is json)")), this.occursBeforeOption("tswltz") && this.indexOf("/") ? h = "TIMESTAMP WITH LOCAL TIME ZONE".toLowerCase() : this.occursBeforeOption("tswtz") || this.occursBeforeOption("tstz") ? h = "TIMESTAMP WITH TIME ZONE".toLowerCase() : this.occursBeforeOption("ts") && (h = "TIMESTAMP".toLowerCase()), l) {
+      if (0 < w && 0 < F && (m += this.content.toLowerCase().substring(n[w + 1].begin, n[F].end)), (0 <= this.indexOf("date") || this.indexOf("hiredate") == 0 || n[0].value.endsWith("_date") || n[0].value.startsWith("date_of_") || 1 < n.length && n[1].value == "d" || n[0].value.startsWith("created") || n[0].value.startsWith("updated")) && (m = f.getOptionValue("Date Data Type").toLowerCase()), S < 0 && (this.occursBeforeOption("clob") && (m = "clob"), (this.occursBeforeOption("blob") || this.occursBeforeOption("file")) && (m = "blob"), this.occursBeforeOption("json") && (m = "clob check (" + this.parseName() + " is json)")), this.occursBeforeOption("tswltz") && this.indexOf("/") ? m = "TIMESTAMP WITH LOCAL TIME ZONE".toLowerCase() : this.occursBeforeOption("tswtz") || this.occursBeforeOption("tstz") ? m = "TIMESTAMP WITH TIME ZONE".toLowerCase() : this.occursBeforeOption("ts") && (m = "TIMESTAMP".toLowerCase()), l) {
         if (this.isOption("fk") || 0 < this.indexOf("reference", !0)) {
           const E = this.refId();
           let e = "number";
-          h == "integer" && (e = h);
+          m == "integer" && (e = m);
           let a = f.find(E);
           return a != null && a.getExplicitPkName() != null && (e = a.getPkType()), e;
         }
-        return h;
+        return m;
       }
-      (this.isOption("unique") || this.isOption("uk")) && (h += `
-`, h += c + c + " ".repeat(o.maxChildNameLen()) + "constraint " + _(f.objPrefix(), B, "_unq") + " unique");
+      (this.isOption("unique") || this.isOption("uk")) && (m += `
+`, m += c + c + " ".repeat(o.maxChildNameLen()) + "constraint " + _(f.objPrefix(), B, "_unq") + " unique");
       var O = "'";
-      if ((h.startsWith("integer") || h.startsWith("number") || h.startsWith("date")) && (O = ""), this.isOption("default")) {
+      if ((m.startsWith("integer") || m.startsWith("number") || m.startsWith("date")) && (O = ""), this.isOption("default")) {
         let E = "";
         for (let e = this.indexOf("default") + 1; e < n.length; e++) {
           const a = n[e].getValue();
@@ -11512,35 +11512,41 @@ let ue = (function() {
             break;
           E += n[e].getValue();
         }
-        h += " default on null " + O + E + O;
+        m += " default on null " + O + E + O;
       }
-      if ((this.isOption("nn") || this.indexOf("not") + 1 == this.indexOf("null")) && this.indexOf("pk") < 0 && (h += " not null"), (this.isOption("hidden") || this.isOption("invincible")) && (h += " invisible"), h += this.genConstraint(O), h += L, this.isOption("between")) {
+      if ((this.isOption("nn") || this.indexOf("not") + 1 == this.indexOf("null")) && this.indexOf("pk") < 0 && (m += " not null"), (this.isOption("hidden") || this.isOption("invincible")) && (m += " invisible"), m += this.genConstraint(O), m += L, this.isOption("between")) {
         const E = this.indexOf("between"), e = n[E + 1].getValue() + " and " + n[E + 3].getValue();
-        h += " constraint " + _(B, "_bet") + `
-`, h += "           check (" + this.parseName() + " between " + e + ")";
+        m += " constraint " + _(B, "_bet") + `
+`, m += "           check (" + this.parseName() + " between " + e + ")";
       }
       if (this.isOption("pk")) {
         let E = " not null";
-        if (h.startsWith("number") && f.optionEQvalue("pk", "identityDataType") && (E = " GENERATED BY DEFAULT ON NULL AS IDENTITY".toLowerCase()), h.startsWith("number") && f.optionEQvalue("pk", "seq")) {
+        if (m.startsWith("number") && f.optionEQvalue("pk", "identityDataType") && (E = " GENERATED BY DEFAULT ON NULL AS IDENTITY".toLowerCase()), m.startsWith("number") && f.optionEQvalue("pk", "seq")) {
           let e = f.objPrefix() + this.parent.parseName();
           E = " default on null " + _(e, "_seq") + ".NEXTVAL ".toLowerCase();
         }
-        h.startsWith("number") && f.optionEQvalue("pk", "guid") && (E = " default on null to_number(sys_guid(), 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX') "), h += E + `
-`, h += c + c + " ".repeat(o.maxChildNameLen()) + "constraint " + _(f.objPrefix(), B, "_pk") + " primary key";
+        m.startsWith("number") && f.optionEQvalue("pk", "guid") && (E = " default on null to_number(sys_guid(), 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX') "), m += E + `
+`, m += c + c + " ".repeat(o.maxChildNameLen()) + "constraint " + _(f.objPrefix(), B, "_pk") + " primary key";
       }
-      return h;
+      return m;
     }, this.vectorType = function(l) {
       const n = this.indexOf(l, !0), t = this.src;
       if (0 < n) {
-        t[n].begin, t[n].end;
-        let u = t[n].value.substring(l.length);
-        u == "" && this.indexOf("(") == u + 1 && (u = t[u + 2].value);
-        let y = "*";
-        if (u != "") {
-          let h = 1;
-          u.endsWith("k") && (h = 1024), u = u.substring(0, u.length - 1), y = parseInt(u) * h;
+        if (t[n].value.length == l.length && t[n + 1]?.value == "(") {
+          let m = n + 2;
+          for (; m < t.length && t[m].value != ")" && t[m].value != "/" && t[m].value != "["; )
+            m++;
+          if (m < t.length && t[m].value == ")") {
+            const C = t.slice(n + 2, m).map((B) => B.value.toLowerCase()).join("");
+            return C == "" ? "vector(*,*,*)" : "vector(" + C + ")";
+          }
         }
-        return "vector(" + y + ",*,*)";
+        let d = t[n].value.substring(l.length), S = "*";
+        if (d != "") {
+          let m = 1;
+          d.endsWith("k") && (m = 1024), d = d.substring(0, d.length - 1), S = parseInt(d) * m;
+        }
+        return "vector(" + S + ",*,*)";
       }
       return null;
     }, this.genConstraint = function(l) {
@@ -11548,17 +11554,17 @@ let ue = (function() {
       if (this.isOption("check")) {
         let t = "";
         o != null && (t = _(o.parseName(), "_"));
-        const u = _(t, this.parseName());
-        let y = c;
-        o != null && (y = " ".repeat(o.maxChildNameLen()));
-        let h = this.getGeneralConstraint();
-        if (h != null)
-          return this.children != null && 0 < this.children.length ? (n += c + "constraint " + _(f.objPrefix(), u, "_ck"), n += "  check " + h + `,
-`) : (n += " constraint " + _(f.objPrefix(), u, "_ck") + `
-`, n += c + c + y + "check " + h), n;
+        const d = _(t, this.parseName());
+        let S = c;
+        o != null && (S = " ".repeat(o.maxChildNameLen()));
+        let m = this.getGeneralConstraint();
+        if (m != null)
+          return this.children != null && 0 < this.children.length ? (n += c + "constraint " + _(f.objPrefix(), d, "_ck"), n += "  check " + m + `,
+`) : (n += " constraint " + _(f.objPrefix(), d, "_ck") + `
+`, n += c + c + S + "check " + m), n;
         const C = this.getValues("check");
-        n += " constraint " + _(f.objPrefix(), u, "_ck") + `
-`, n += c + c + y + "check (" + this.parseName() + " in (" + C + "))";
+        n += " constraint " + _(f.objPrefix(), d, "_ck") + `
+`, n += c + c + S + "check (" + this.parseName() + " in (" + C + "))";
       }
       return n;
     }, this.isMany2One = function() {
@@ -11596,37 +11602,37 @@ let ue = (function() {
       }
       return null;
     }, this.listValues = function(l) {
-      let n = [], t = this.indexOf(l), u = " ";
+      let n = [], t = this.indexOf(l), d = " ";
       for (let C = t + 1; C < this.src.length && this.src[C].value != "/" && this.src[C].value != "["; C++)
         if (this.src[C].value == ",") {
-          u = ",";
+          d = ",";
           break;
         } else if (this.src[C].value.toLowerCase && this.src[C].value.toLowerCase() == "and") {
-          u = this.src[C].value;
+          d = this.src[C].value;
           break;
         }
-      if (u == " ") {
+      if (d == " ") {
         for (let C = t + 1; C < this.src.length && this.src[C].value != "/" && this.src[C].value != "["; C++) {
           let B = this.src[C].value;
           this.src[C].type == "identifier" && B != "null" && (B = "'" + B + "'"), B.charAt(0) == "`" && (B = B.substring(1, B.length - 1)), n.push(B);
         }
         return n;
       }
-      let y = null, h = null;
+      let S = null, m = null;
       for (let C = t + 1; C < this.src.length && this.src[C].value != "/" && this.src[C].value != "["; C++) {
         let B = this.src[C].value, L = this.content.substring(this.src[C - 1].end, this.src[C].begin);
-        if (B == u) {
-          h == "identifier" && y != "null" && (y = "'" + y + "'"), n.push(y), y = null, h = null;
+        if (B == d) {
+          m == "identifier" && S != "null" && (S = "'" + S + "'"), n.push(S), S = null, m = null;
           continue;
         }
-        B != "(" && B != ")" && (B.charAt(0) == "`" ? B = B.substring(1, B.length - 1) : this.src[C].type == "identifier" && (h = "identifier"), y == null ? y = B : y += L + B);
+        B != "(" && B != ")" && (B.charAt(0) == "`" ? B = B.substring(1, B.length - 1) : this.src[C].type == "identifier" && (m = "identifier"), S == null ? S = B : S += L + B);
       }
-      return h == "identifier" && (y = "'" + y + "'"), n.push(y), n;
+      return m == "identifier" && (S = "'" + S + "'"), n.push(S), n;
     }, this.getValues = function(l) {
       let n = "";
       const t = this.listValues(l);
-      for (let u = 0; u < t.length; u++)
-        0 < u && (n += ","), n += t[u];
+      for (let d = 0; d < t.length; d++)
+        0 < d && (n += ","), n += t[d];
       return n;
     }, this.parseValues = function() {
       var l;
@@ -11643,12 +11649,12 @@ let ue = (function() {
     }, this.apparentDepth = function() {
       let l = this.content.split(/ |\t/), n = 0;
       for (var t = 0; t < l.length; t++) {
-        var u = l[t];
-        if (u == "	") {
+        var d = l[t];
+        if (d == "	") {
           n += this.tab;
           continue;
         }
-        if (u == "") {
+        if (d == "") {
           n++;
           continue;
         }
@@ -11695,12 +11701,12 @@ let ue = (function() {
 `), l = l + "create table " + n + ` (
 `;
       var t = c + " ".repeat(this.maxChildNameLen() - 2);
-      let u = this.getGenIdColName();
-      if (u != null && !this.isOption("pk")) {
+      let d = this.getGenIdColName();
+      if (d != null && !this.isOption("pk")) {
         let e = "not null";
-        f.optionEQvalue("pk", "identityDataType") && (e = "GENERATED BY DEFAULT ON NULL AS IDENTITY".toLowerCase()), f.optionEQvalue("pk", "seq") && (e = "default on null " + _(n, "_seq") + ".NEXTVAL ".toLowerCase()), f.optionEQvalue("pk", "guid") && (e = "default on null to_number(sys_guid(), 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX') "), l += c + u + t + "number " + e + `
+        f.optionEQvalue("pk", "identityDataType") && (e = "GENERATED BY DEFAULT ON NULL AS IDENTITY".toLowerCase()), f.optionEQvalue("pk", "seq") && (e = "default on null " + _(n, "_seq") + ".NEXTVAL ".toLowerCase()), f.optionEQvalue("pk", "guid") && (e = "default on null to_number(sys_guid(), 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX') "), l += c + d + t + "number " + e + `
 `;
-        const a = _(f.objPrefix("no schema") + this.parseName(), "_", u);
+        const a = _(f.objPrefix("no schema") + this.parseName(), "_", d);
         l += c + c + " ".repeat(this.maxChildNameLen()) + "constraint " + _(a, "_pk") + ` primary key,
 `;
       } else {
@@ -11715,13 +11721,13 @@ let ue = (function() {
       for (let e in this.fks) {
         let a = this.fks[e];
         if (0 < e.indexOf(",")) {
-          let m = f.find(a);
-          for (var y = re(e, ", "), h = 0; h < y.length; h++) {
-            var C = y[h];
+          let A = f.find(a);
+          for (var S = re(e, ", "), m = 0; m < S.length; m++) {
+            var C = S[m];
             if (C == ",")
               continue;
-            const v = m.findChild(C);
-            t = c + " ".repeat(this.maxChildNameLen() - C.length), l += c + C + t + v.parseType((A) => !0) + `,
+            const v = A.findChild(C);
+            t = c + " ".repeat(this.maxChildNameLen() - C.length), l += c + C + t + v.parseType((y) => !0) + `,
 `;
           }
           continue;
@@ -11729,33 +11735,33 @@ let ue = (function() {
         let i = "number";
         const s = this.findChild(e);
         s != null && (i = s.parseType("fk"));
-        let d = f.find(a), S = "";
-        if (d != null) {
-          const m = d.getExplicitPkName();
-          m != null && m.indexOf(",") < 0 && (i = d.getPkType());
+        let u = f.find(a), M = "";
+        if (u != null) {
+          const A = u.getExplicitPkName();
+          A != null && A.indexOf(",") < 0 && (i = u.getPkType());
         } else
-          d = f.find(e), d.isMany2One() & !e.endsWith("_id") && (a = e, e = V(e), S = "_id");
-        const T = _(e, S);
-        if (t = c + " ".repeat(this.maxChildNameLen() - e.length), l += c + T + t + i, d.line < this.line || d.isMany2One()) {
-          const m = _(_(n, "_"), T, "_fk");
-          l += c + c + " ".repeat(this.maxChildNameLen()) + "constraint " + m + `
+          u = f.find(e), u.isMany2One() & !e.endsWith("_id") && (a = e, e = V(e), M = "_id");
+        const T = _(e, M), h = s != null && (s.isOption("nn") || s.isOption("notnull") || s.indexOf("not") + 1 == s.indexOf("null")) ? " not null" : "";
+        if (t = c + " ".repeat(this.maxChildNameLen() - e.length), l += c + T + t + i, u.line < this.line || u.isMany2One()) {
+          const A = _(_(n, "_"), T, "_fk");
+          l += c + c + " ".repeat(this.maxChildNameLen()) + "constraint " + A + `
 `;
           let v = "";
           this.isOption("cascade") ? v = " on delete cascade" : this.isOption("setnull") && (v = " on delete set null");
-          let A = "";
-          for (let M in this.children) {
-            let z = this.children[M];
-            if (e == z.parseName()) {
-              (z.isOption("nn") || z.isOption("notnull")) && (A = " NOT NULL".toLowerCase()), z.isOption("cascade") ? v = " on delete cascade" : this.isOption("setnull") && (v = " on delete set null");
+          let y = "";
+          for (let z in this.children) {
+            let H = this.children[z];
+            if (e == H.parseName()) {
+              (H.isOption("nn") || H.isOption("notnull")) && (y = " NOT NULL".toLowerCase()), H.isOption("cascade") ? v = " on delete cascade" : this.isOption("setnull") && (v = " on delete set null");
               break;
             }
           }
-          l += c + c + " ".repeat(this.maxChildNameLen()) + "references " + f.objPrefix() + a + v + A + `,
+          l += c + c + " ".repeat(this.maxChildNameLen()) + "references " + f.objPrefix() + a + v + y + `,
 `;
         } else {
-          l += `,
+          l += h + `,
 `;
-          const m = _(_(n, "_"), T, "_fk"), v = "alter table " + n + " add constraint " + m + " foreign key (" + T + ") references " + f.objPrefix() + a + `;
+          const A = _(_(n, "_"), T, "_fk"), v = "alter table " + n + " add constraint " + A + " foreign key (" + T + ") references " + f.objPrefix() + a + `;
 `;
           f.postponedAlters.includes(v) || f.postponedAlters.push(v);
         }
@@ -11768,17 +11774,17 @@ let ue = (function() {
       }
       for (let e = 0; e < this.children.length; e++) {
         let a = this.children[e];
-        if (!(u != null && a.parseName() == "id") && !(0 < a.children.length) && a.refId() == null) {
+        if (!(d != null && a.parseName() == "id") && !(0 < a.children.length) && a.refId() == null) {
           if (a.parseName() == this.getExplicitPkName())
             continue;
           if (l += c + a.singleDDL() + `,
 `, 0 < a.indexOf("file")) {
             const i = a.parseName().toUpperCase();
-            let s = i + "_FILENAME", d = c + " ".repeat(this.maxChildNameLen() - s.length);
-            l += c + s.toLowerCase() + d + "varchar2(255" + f.semantics() + `),
-`, s = i + "_MIMETYPE", d = c + " ".repeat(this.maxChildNameLen() - s.length), l += c + s.toLowerCase() + d + "varchar2(255" + f.semantics() + `),
-`, s = i + "_CHARSET", d = c + " ".repeat(this.maxChildNameLen() - s.length), l += c + s.toLowerCase() + d + "varchar2(255" + f.semantics() + `),
-`, s = i + "_LASTUPD", d = c + " ".repeat(this.maxChildNameLen() - s.length), l += c + s.toLowerCase() + d + f.getOptionValue("Date Data Type").toLowerCase() + `,
+            let s = i + "_FILENAME", u = c + " ".repeat(this.maxChildNameLen() - s.length);
+            l += c + s.toLowerCase() + u + "varchar2(255" + f.semantics() + `),
+`, s = i + "_MIMETYPE", u = c + " ".repeat(this.maxChildNameLen() - s.length), l += c + s.toLowerCase() + u + "varchar2(255" + f.semantics() + `),
+`, s = i + "_CHARSET", u = c + " ".repeat(this.maxChildNameLen() - s.length), l += c + s.toLowerCase() + u + "varchar2(255" + f.semantics() + `),
+`, s = i + "_LASTUPD", u = c + " ".repeat(this.maxChildNameLen() - s.length), l += c + s.toLowerCase() + u + f.getOptionValue("Date Data Type").toLowerCase() + `,
 `;
           }
         }
@@ -11798,8 +11804,8 @@ let ue = (function() {
         let s = f.getOptionValue("updatedcol");
         a = c + " ".repeat(this.maxChildNameLen() - s.length), l += c + s + a + f.getOptionValue("Date Data Type").toLowerCase() + ` not null,
 `;
-        let d = f.getOptionValue("updatedbycol");
-        a = c + " ".repeat(this.maxChildNameLen() - d.length), l += c + d + a + "varchar2(255" + f.semantics() + `) not null,
+        let u = f.getOptionValue("updatedbycol");
+        a = c + " ".repeat(this.maxChildNameLen() - u.length), l += c + u + a + "varchar2(255" + f.semantics() + `) not null,
 `;
       }
       var B = f.additionalColumns();
@@ -11864,8 +11870,8 @@ let ue = (function() {
     }, this.orderedTableNodes = function() {
       var l = [this];
       const n = this.descendants();
-      for (let u = 1; u < n.length; u++) {
-        var t = n[u];
+      for (let d = 1; d < n.length; d++) {
+        var t = n[d];
         t.children.length != 0 && (t.isMany2One() ? t.isContainedIn(l) || l.unshift(t) : t.isContainedIn(l) || l.push(t));
       }
       return l;
@@ -11897,64 +11903,64 @@ let ue = (function() {
 `;
       t += `select
 `;
-      for (var u = 0, y = 2; y < n.length; y++) {
-        let T = f.find(n[y].value);
+      for (var d = 0, S = 2; S < n.length; S++) {
+        let T = f.find(n[S].value);
         if (T == null)
           return "";
-        var h = (n[y].value + ".id").length;
-        u < h && (u = h);
+        var m = (n[S].value + ".id").length;
+        d < m && (d = m);
         for (var C = 0; C < T.children.length; C++) {
           var B = T.children[C];
-          h = (n[y].value + "." + B.parseName()).length, u < h && (u = h);
+          m = (n[S].value + "." + B.parseName()).length, d < m && (d = m);
         }
       }
       var L = {};
       for (let T = 2; T < n.length; T++) {
-        let m = f.find(n[T].value);
-        if (m != null)
-          for (let v = 0; v < m.children.length; v++) {
-            var R = m.children[v].parseName(), w = L[R];
+        let h = f.find(n[T].value);
+        if (h != null)
+          for (let A = 0; A < h.children.length; A++) {
+            var R = h.children[A].parseName(), w = L[R];
             w == null && (w = 0), L[R] = w + 1;
           }
       }
       for (let T = 2; T < n.length; T++) {
-        let m = f.find(n[T].value);
-        if (m == null)
+        let h = f.find(n[T].value);
+        if (h == null)
           continue;
-        let v = " ".repeat(u - (n[T].value + ".id").length);
-        t += c + n[T].value + ".id" + c + v + V(n[T].value) + `_id,
+        let A = " ".repeat(d - (n[T].value + ".id").length);
+        t += c + n[T].value + ".id" + c + A + V(n[T].value) + `_id,
 `;
-        for (let A = 0; A < m.children.length; A++) {
-          let M = m.children[A];
-          if (M.children.length == 0) {
-            v = " ".repeat(u - (n[T].value + "." + M.parseName()).length);
+        for (let v = 0; v < h.children.length; v++) {
+          let y = h.children[v];
+          if (y.children.length == 0) {
+            A = " ".repeat(d - (n[T].value + "." + y.parseName()).length);
             var F = "";
-            1 < L[M.parseName()] && (F = V(n[T].value) + "_"), t += c + n[T].value + "." + M.parseName() + c + v + F + M.parseName() + `,
+            1 < L[y.parseName()] && (F = V(n[T].value) + "_"), t += c + n[T].value + "." + y.parseName() + c + A + F + y.parseName() + `,
 `;
           }
         }
-        if (f.optionEQvalue("rowVersion", "yes") || m.isOption("rowversion")) {
-          let A = c + " ".repeat(m.maxChildNameLen() - 11);
-          t += c + n[T].value + ".row_version" + V(A + n[T].value) + `_row_version,
+        if (f.optionEQvalue("rowVersion", "yes") || h.isOption("rowversion")) {
+          let v = c + " ".repeat(h.maxChildNameLen() - 11);
+          t += c + n[T].value + ".row_version" + V(v + n[T].value) + `_row_version,
 `;
         }
-        if (f.optionEQvalue("rowkey", "yes") || m.isOption("rowkey")) {
-          let A = c + " ".repeat(m.maxChildNameLen() - 7);
-          t += c + n[T].value + ".ROW_KEY" + V(A + n[T].value) + `_ROW_KEY,
+        if (f.optionEQvalue("rowkey", "yes") || h.isOption("rowkey")) {
+          let v = c + " ".repeat(h.maxChildNameLen() - 7);
+          t += c + n[T].value + ".ROW_KEY" + V(v + n[T].value) + `_ROW_KEY,
 `;
         }
-        if (f.optionEQvalue("Audit Columns", "yes") || m.isOption("auditcols") || m.isOption("audit", "col") || m.isOption("audit", "cols") || m.isOption("audit", "columns")) {
-          let A = f.getOptionValue("createdcol"), M = c + " ".repeat(m.maxChildNameLen() - A.length);
-          t += c + n[T].value + "." + A + V(M + n[T].value) + "_" + A + `,
+        if (f.optionEQvalue("Audit Columns", "yes") || h.isOption("auditcols") || h.isOption("audit", "col") || h.isOption("audit", "cols") || h.isOption("audit", "columns")) {
+          let v = f.getOptionValue("createdcol"), y = c + " ".repeat(h.maxChildNameLen() - v.length);
+          t += c + n[T].value + "." + v + V(y + n[T].value) + "_" + v + `,
 `;
           let z = f.getOptionValue("createdbycol");
-          M = c + " ".repeat(m.maxChildNameLen() - z.length), t += c + n[T].value + "." + z + V(M + n[T].value) + "_" + z + `,
+          y = c + " ".repeat(h.maxChildNameLen() - z.length), t += c + n[T].value + "." + z + V(y + n[T].value) + "_" + z + `,
 `;
           let H = f.getOptionValue("updatedcol");
-          M = c + " ".repeat(m.maxChildNameLen() - H.length), t += c + n[T].value + "." + H + V(M + n[T].value) + "_" + H + `,
+          y = c + " ".repeat(h.maxChildNameLen() - H.length), t += c + n[T].value + "." + H + V(y + n[T].value) + "_" + H + `,
 `;
           let W = f.getOptionValue("updatedbycol");
-          M = c + " ".repeat(m.maxChildNameLen() - W.length), t += c + n[T].value + "." + W + V(M + n[T].value) + "_" + W + `,
+          y = c + " ".repeat(h.maxChildNameLen() - W.length), t += c + n[T].value + "." + W + V(y + n[T].value) + "_" + W + `,
 `;
         }
       }
@@ -11963,9 +11969,9 @@ let ue = (function() {
 `), t += `from
 `;
       for (let T = 2; T < n.length; T++) {
-        let m = " ".repeat(u - n[T].length);
+        let h = " ".repeat(d - n[T].length);
         var O = n[T].value;
-        f.objPrefix() != null && f.objPrefix() != "" && (O = f.objPrefix() + n[T].value + m + n[T].value), t += c + O + `,
+        f.objPrefix() != null && f.objPrefix() != "" && (O = f.objPrefix() + n[T].value + h + n[T].value), t += c + O + `,
 `;
       }
       t.lastIndexOf(`,
@@ -11973,24 +11979,24 @@ let ue = (function() {
 `), t += `where
 `;
       for (let T = 2; T < n.length; T++)
-        for (let m = 2; m < n.length; m++)
-          if (m != T) {
-            var E = n[T].value, e = n[m].value, a = f.find(E);
+        for (let h = 2; h < n.length; h++)
+          if (h != T) {
+            var E = n[T].value, e = n[h].value, a = f.find(E);
             if (a != null) {
               var i = f.find(e);
               if (i != null)
                 for (var s in a.fks) {
-                  var d = a.fks[s];
-                  d == e && (t += c + E + "." + V(d) + "_id(+) = " + e + `.id and
+                  var u = a.fks[s];
+                  u == e && (t += c + E + "." + V(u) + "_id(+) = " + e + `.id and
 `);
                 }
             }
           }
       t = t.toLowerCase();
-      let S = `where
+      let M = `where
 `;
-      return 0 < t.indexOf(S) && t.indexOf(S) == t.length - S.length && (t = t.substring(0, t.length - S.length).trim()), S = `and
-`, 0 < t.indexOf(S) && t.indexOf(S) == t.length - S.length && (t = t.substring(0, t.length - S.length).trim()), t.endsWith(`
+      return 0 < t.indexOf(M) && t.indexOf(M) == t.length - M.length && (t = t.substring(0, t.length - M.length).trim()), M = `and
+`, 0 < t.indexOf(M) && t.indexOf(M) == t.length - M.length && (t = t.substring(0, t.length - M.length).trim()), t.endsWith(`
 `) || (t += `
 `), t += `/
 `, t.toLowerCase();
@@ -12041,29 +12047,29 @@ end;
     end compress_int;
 `), t += `begin
 `;
-      var u = !1, y = "user";
-      f.optionEQvalue("apex", "yes") && (y = "coalesce(sys_context('APEX$SESSION','APP_USER'),user)"), (f.optionEQvalue("rowkey", "yes") || this.isOption("rowkey")) && (t += `    if inserting then
+      var d = !1, S = "user";
+      f.optionEQvalue("apex", "yes") && (S = "coalesce(sys_context('APEX$SESSION','APP_USER'),user)"), (f.optionEQvalue("rowkey", "yes") || this.isOption("rowkey")) && (t += `    if inserting then
 `, t += `        :new.row_key := compress_int(row_key_seq.nextval);
 `, t += `    end if;
-`, u = !0);
-      for (var h = 0; h < this.children.length; h++) {
-        var C = this.children[h];
+`, d = !0);
+      for (var m = 0; m < this.children.length; m++) {
+        var C = this.children[m];
         let w = null;
         0 < C.content.indexOf("/lower") ? w = "LOWER".toLowerCase() : 0 < C.content.indexOf("/upper") && (w = "UPPER".toLowerCase()), w != null && (t += "    :new." + C.parseName().toLowerCase() + " := " + w + "(:new." + C.parseName().toLowerCase() + `);
-`, u = !0);
+`, d = !0);
       }
       (f.optionEQvalue("Row Version Number", "yes") || this.isOption("rowversion")) && (t += `    if inserting then
 `, t += `        :new.row_version := 1;
 `, t += `    elsif updating then
 `, t += `        :new.row_version := NVL(:old.row_version, 0) + 1;
 `, t += `    end if;
-`, u = !0), (f.optionEQvalue("Audit Columns", "yes") || this.isOption("auditcols") || this.isOption("audit", "col") || this.isOption("audit", "cols") || this.isOption("audit", "columns")) && (t += `    if inserting then
+`, d = !0), (f.optionEQvalue("Audit Columns", "yes") || this.isOption("auditcols") || this.isOption("audit", "col") || this.isOption("audit", "cols") || this.isOption("audit", "columns")) && (t += `    if inserting then
 `, t += "        :new." + f.getOptionValue("createdcol") + ` := SYSDATE;
-`.toLowerCase(), t += "        :new." + f.getOptionValue("createdbycol") + " := " + y + `;
+`.toLowerCase(), t += "        :new." + f.getOptionValue("createdbycol") + " := " + S + `;
 `.toLowerCase(), t += `    end if;
 `, t += "    :new." + f.getOptionValue("updatedcol") + ` := SYSDATE;
-`.toLowerCase(), t += "    :new." + f.getOptionValue("updatedbycol") + " := " + y + `;
-`.toLowerCase(), u = !0);
+`.toLowerCase(), t += "    :new." + f.getOptionValue("updatedbycol") + " := " + S + `;
+`.toLowerCase(), d = !0);
       var B = f.additionalColumns();
       for (var L in B) {
         var R = B[L];
@@ -12071,9 +12077,9 @@ end;
 `, R.startsWith("INT") ? t += "        " + L + ` := 0;
 ` : t += "        " + L + ` := 'N/A';
 `, t += `    end if;
-`, u = !0;
+`, d = !0;
       }
-      return u ? (t += "end " + n.toLowerCase() + `_BIU;
+      return d ? (t += "end " + n.toLowerCase() + `_BIU;
 /
 
 `.toLowerCase(), t) : "";
@@ -12082,62 +12088,62 @@ end;
       l != "get" && (n = " default null");
       let t = "out";
       l != "get" && (t = " in");
-      let u = c + "procedure " + l + `_row (
-`, y = this.getGenIdColName();
-      y == null && (y = this.getExplicitPkName()), u += c + c + "p_" + y + "        in  number" + n;
-      for (var h in this.fks) {
-        let B = this.fks[h], L = "number", R = f.find(B);
-        R != null && R.getExplicitPkName() != null && (L = R.getPkType()), u += `,
-`, u += c + c + "P_" + h + "   " + t + "  " + L + n;
+      let d = c + "procedure " + l + `_row (
+`, S = this.getGenIdColName();
+      S == null && (S = this.getExplicitPkName()), d += c + c + "p_" + S + "        in  number" + n;
+      for (var m in this.fks) {
+        let B = this.fks[m], L = "number", R = f.find(B);
+        R != null && R.getExplicitPkName() != null && (L = R.getPkType()), d += `,
+`, d += c + c + "P_" + m + "   " + t + "  " + L + n;
       }
       for (let B = 0; B < this.children.length; B++) {
         var C = this.children[B];
-        C.refId() == null && C.children.length == 0 && (u += `,
-`, u += c + c + "P_" + C.parseName() + "   " + t + "  " + C.parseType("plsql") + n);
+        C.refId() == null && C.children.length == 0 && (d += `,
+`, d += c + c + "P_" + C.parseName() + "   " + t + "  " + C.parseType("plsql") + n);
       }
-      return u += `
-    )`, u;
+      return d += `
+    )`, d;
     }, this.procBody = function(l) {
       let n = this.getGenIdColName();
       n == null && (n = this.getExplicitPkName());
-      let t = f.objPrefix() + this.parseName(), u = c + `is 
+      let t = f.objPrefix() + this.parseName(), d = c + `is 
 `;
-      u += c + `begin 
+      d += c + `begin 
 `;
-      let y = c + c + "for c1 in (select * from " + t + " where " + n + " = p_" + n + `) loop 
+      let S = c + c + "for c1 in (select * from " + t + " where " + n + " = p_" + n + `) loop 
 `;
-      l == "insert" && (y = c + c + "insert into " + t + ` ( 
-`, y += c + c + c + n), l == "update" && (y = c + c + "update  " + t + ` set 
-`, y += c + c + c + n + " = p_" + n), u += y;
+      l == "insert" && (S = c + c + "insert into " + t + ` ( 
+`, S += c + c + c + n), l == "update" && (S = c + c + "update  " + t + ` set 
+`, S += c + c + c + n + " = p_" + n), d += S;
       for (let L in this.fks) {
         let R = this.fks[L], w = f.find(R);
-        w != null && w.getExplicitPkName() != null && w.getPkType(), (l == "insert" || l == "update") && (u += `,
+        w != null && w.getExplicitPkName() != null && w.getPkType(), (l == "insert" || l == "update") && (d += `,
 `);
         let F = c + c + c + "P_" + L + " := c1." + L + `;
 `;
-        l == "insert" && (F = c + c + c + L), l == "update" && (F = c + c + c + L + " = P_" + L), u += F;
+        l == "insert" && (F = c + c + c + L), l == "update" && (F = c + c + c + L + " = P_" + L), d += F;
       }
-      for (var h = 0; h < this.children.length; h++) {
-        var C = this.children[h];
+      for (var m = 0; m < this.children.length; m++) {
+        var C = this.children[m];
         if (C.refId() != null || C.children.length != 0)
           continue;
-        (l == "insert" || l == "update") && (u += `,
+        (l == "insert" || l == "update") && (d += `,
 `);
         let L = c + c + c + "P_" + C.parseName().toLowerCase() + " := c1." + C.parseName().toLowerCase() + `;
 `;
-        l == "insert" && (L = c + c + c + C.parseName().toLowerCase()), l == "update" && (L = c + c + c + C.parseName().toLowerCase() + " = P_" + C.parseName().toLowerCase()), u += L;
+        l == "insert" && (L = c + c + c + C.parseName().toLowerCase()), l == "update" && (L = c + c + c + C.parseName().toLowerCase() + " = P_" + C.parseName().toLowerCase()), d += L;
       }
       if (l == "insert") {
-        u += `
+        d += `
 ` + c + c + `) values ( 
-`, u += c + c + c + "p_" + n;
+`, d += c + c + c + "p_" + n;
         for (let L in this.fks)
-          u += `,
-`, u += c + c + c + "p_" + L;
+          d += `,
+`, d += c + c + c + "p_" + L;
         for (let L = 0; L < this.children.length; L++) {
           let R = this.children[L];
-          R.refId() == null && R.children.length == 0 && (u += `,
-`, u += c + c + c + "p_" + R.parseName());
+          R.refId() == null && R.children.length == 0 && (d += `,
+`, d += c + c + c + "p_" + R.parseName());
         }
       }
       let B = `
@@ -12145,10 +12151,10 @@ end;
 `;
       return l == "insert" && (B = `
 ` + c + c + ");"), l == "update" && (B = `
-` + c + c + "where " + n + " = p_" + n + ";"), u += B, u += `
+` + c + c + "where " + n + " = p_" + n + ";"), d += B, d += `
 ` + c + "end " + l + `_row;
- `, u += `
- `, u;
+ `, d += `
+ `, d;
     }, this.generateTAPI = function() {
       if (this.children.length == 0)
         return "";
@@ -12191,46 +12197,46 @@ is
       if (0 < this.isOption("insert")) {
         const n = this.indexOf("insert");
         let t = parseInt(this.src[n + 1].value);
-        const u = f.getOptionValue("datalimit");
-        return u < t && (t = u), t;
+        const d = f.getOptionValue("datalimit");
+        return d < t && (t = d), t;
       }
       return 0;
     }, this.generateData = function(l) {
       if (ye(), f.optionEQvalue("inserts", !1))
         return "";
       const n = this.inserts4tbl(l), t = this.orderedTableNodes();
-      let u = "";
-      for (let y = 0; y < t.length; y++) {
-        const h = f.objPrefix() + t[y].parseName(), C = n[h];
-        C != null && (u += C);
+      let d = "";
+      for (let S = 0; S < t.length; S++) {
+        const m = f.objPrefix() + t[S].parseName(), C = n[m];
+        C != null && (d += C);
       }
-      return u;
+      return d;
     }, this.inserts4tbl = function(l) {
       let n = {};
       if (f.optionEQvalue("inserts", !1))
         return "";
       const t = f.objPrefix() + this.parseName();
-      let u = "", y = null, h = null;
+      let d = "", S = null, m = null;
       for (let B = 0; B < this.cardinality(); B++) {
         let L = null;
         if (l != null) {
           const w = l[t];
           w != null && Array.isArray(w) && (L = w[B]);
         }
-        u += "insert into " + t + ` (
+        d += "insert into " + t + ` (
 `;
         let R = this.getGenIdColName();
         if (R != null)
-          y = R, u += c + y + `,
+          S = R, d += c + S + `,
 `;
         else {
           let w = this.getExplicitPkName();
-          w != null && (u += c + w + `,
+          w != null && (d += c + w + `,
 `);
         }
         for (let w in this.fks) {
           let F = this.fks[w], O = f.find(F), E = "";
-          O == null && (O = f.find(w), O.isMany2One() & !w.endsWith("_id") && (F = w, w = V(w), E = "_id")), u += c + w + E + `,
+          O == null && (O = f.find(w), O.isMany2One() & !w.endsWith("_id") && (F = w, w = V(w), E = "_id")), d += c + w + E + `,
 `;
         }
         for (let w = 0; w < this.children.length; w++) {
@@ -12238,22 +12244,22 @@ is
           if (!(R != null && F.parseName() == "id") && F.refId() == null) {
             if (F.isOption("pk"))
               continue;
-            F.children.length == 0 && (u += c + F.parseName() + `,
+            F.children.length == 0 && (d += c + F.parseName() + `,
 `);
           }
         }
-        if (u.lastIndexOf(`,
-`) == u.length - 2 && (u = u.substring(0, u.length - 2) + `
-`), u += `) values (
+        if (d.lastIndexOf(`,
+`) == d.length - 2 && (d = d.substring(0, d.length - 2) + `
+`), d += `) values (
 `, R != null)
-          h = B + 1, u += c + h + `,
+          m = B + 1, d += c + m + `,
 `;
         else {
           let w = this.getExplicitPkName();
           if (w != null) {
             const F = w;
             let O = I(f.data, null, F, this.parseName()), E = -1;
-            L != null && (E = L[F]), O != null && O[B] != null && (E = O[B]), E.replaceAll && (E = "'" + E + "'"), h = E != -1 ? E : B + 1, u += c + h + `,
+            L != null && (E = L[F]), O != null && O[B] != null && (E = O[B]), E.replaceAll && (E = "'" + E + "'"), m = E != -1 ? E : B + 1, d += c + m + `,
 `;
           }
         }
@@ -12268,19 +12274,19 @@ is
             else {
               const i = t + "_" + F, s = f.data[i];
               if (s != null) {
-                for (const d in s)
-                  if (s[d][t + "_id"] == h) {
-                    const S = s[d][w];
-                    S != null && (typeof S == "string" && (e = "STRING"), E = [], E[0] = S);
+                for (const u in s)
+                  if (s[u][t + "_id"] == m) {
+                    const M = s[u][w];
+                    M != null && (typeof M == "string" && (e = "STRING"), E = [], E[0] = M);
                     break;
                   }
               } else {
-                let d = O.getPkName(), S = L[d];
-                S != null && (typeof S == "string" && (e = "STRING"), E = [], E[0] = S);
+                let u = O.getPkName(), M = L[u];
+                M != null && (typeof M == "string" && (e = "STRING"), E = [], E[0] = M);
               }
             }
           }
-          u += c + le(f.getOptionValue("Data Language"), fe(t, V(F) + "_id", e, E)) + `,
+          d += c + le(f.getOptionValue("Data Language"), fe(t, V(F) + "_id", e, E)) + `,
 `;
         }
         for (let w = 0; w < this.children.length; w++) {
@@ -12295,25 +12301,25 @@ is
                 a != null && (O = [], O[0] = a);
               }
               let e = fe(t, E, F.parseType((a) => !0), O);
-              u += c + le(f.getOptionValue("Data Language"), e) + `,
+              d += c + le(f.getOptionValue("Data Language"), e) + `,
 `;
             }
           }
         }
-        u.lastIndexOf(`,
-`) == u.length - 2 && (u = u.substring(0, u.length - 2) + `
-`), u += `);
+        d.lastIndexOf(`,
+`) == d.length - 2 && (d = d.substring(0, d.length - 2) + `
+`), d += `);
 `;
       }
-      u != "" && (u += `
+      d != "" && (d += `
 commit;
 
 `);
       let C = this.getGenIdColName();
-      C != null && 1 < this.cardinality() && !f.optionEQvalue("pk", "guid") && (u += "alter table " + t + `
+      C != null && 1 < this.cardinality() && !f.optionEQvalue("pk", "guid") && (d += "alter table " + t + `
 modify ` + C + " generated always  as identity restart start with " + (this.cardinality() + 1) + `;
 
-`), n[t] = u;
+`), n[t] = d;
       for (let B = 0; B < this.children.length; B++) {
         const L = this.children[B];
         0 < L.children.length && (n = { ...n, ...L.inserts4tbl(l) });
@@ -12339,64 +12345,64 @@ modify ` + C + " generated always  as identity restart start with " + (this.card
     f.data = null;
     let l = null, n = "";
     e: for (let t = 0; t < x.length; t++) {
-      const u = x[t];
-      if (u.value == `
+      const d = x[t];
+      if (d.value == `
 ` && l == null) {
         if (n = n.replace(/\r/g, ""), n.replace(/\r/g, "").replace(/ /g, "") == "") {
           n = "";
           continue;
         }
-        let h = new g(u.line - 1, n, null), C = !1;
+        let m = new g(d.line - 1, n, null), C = !1;
         for (let B = 0; B < o.length; B++) {
           let L = o[B];
-          if (h.apparentDepth() <= L.apparentDepth())
+          if (m.apparentDepth() <= L.apparentDepth())
             if (0 < B) {
               let R = o[B - 1];
-              h = new g(u.line - 1, n, R), o[B] = h, o = o.slice(0, B + 1), C = !0;
+              m = new g(d.line - 1, n, R), o[B] = m, o = o.slice(0, B + 1), C = !0;
               break;
             } else
-              o[0] = h, o = o.slice(0, 1), b.push(h), C = !0;
+              o[0] = m, o = o.slice(0, 1), b.push(m), C = !0;
         }
         if (!C) {
           if (0 < o.length) {
             let B = o[o.length - 1];
-            h = new g(u.line - 1, n, B);
+            m = new g(d.line - 1, n, B);
           }
-          o.push(h), h.apparentDepth() == 0 && b.push(h);
+          o.push(m), m.apparentDepth() == 0 && b.push(m);
         }
-        if (h.isMany2One()) {
-          const B = h.parent;
+        if (m.isMany2One()) {
+          const B = m.parent;
           B.fks == null && (B.fks = []);
-          let L = h.refId();
-          L == null && (L = h.parseName()), B.fks[h.parseName() + "_id"] = L;
+          let L = m.refId();
+          L == null && (L = m.parseName()), B.fks[m.parseName() + "_id"] = L;
         }
         n = "";
         continue;
       }
-      if (l == null && u.value == "#") {
+      if (l == null && d.value == "#") {
         l = "";
         continue;
       }
       if (l != null) {
-        if (l += u.value, u.value != `
-` && u.value != "}")
+        if (l += d.value, d.value != `
+` && d.value != "}")
           continue;
-        const y = Z(l, !1, !0, "");
-        if (y.length % 4 == 3 && y[1].value == ":") {
+        const S = Z(l, !1, !0, "");
+        if (S.length % 4 == 3 && S[1].value == ":") {
           k.setOptions(l), l = null, n = "";
           continue;
         }
-        let h = null, C = null;
-        for (let B in y) {
-          const L = y[B];
-          if (h == null && L.value == "flattened") {
-            h = "";
+        let m = null, C = null;
+        for (let B in S) {
+          const L = S[B];
+          if (m == null && L.value == "flattened") {
+            m = "";
             continue;
           }
-          if (h != null) {
-            if (h += L.value, h == "=" || h.charAt(h.length - 1) != "}")
+          if (m != null) {
+            if (m += L.value, m == "=" || m.charAt(m.length - 1) != "}")
               continue;
-            let R = h.substring(1);
+            let R = m.substring(1);
             try {
               f.data = JSON.parse(R), l = null, n = "";
               continue e;
@@ -12417,12 +12423,12 @@ modify ` + C + " generated always  as identity restart start with " + (this.card
           }
         }
       }
-      if (u.type != "comment") {
-        if (u.type == "line-comment") {
-          0 < n.trim().length && (n += u.value);
+      if (d.type != "comment") {
+        if (d.type == "line-comment") {
+          0 < n.trim().length && (n += d.value);
           continue;
         }
-        n += u.value;
+        n += d.value;
       }
     }
     return b;
@@ -12520,8 +12526,8 @@ var Se = /* @__PURE__ */ (function() {
 #flattened = 
 `;
     const t = {};
-    for (const u in l.tableContent)
-      t[l.tableName(u)] = l.tableContent[u];
+    for (const d in l.tableContent)
+      t[l.tableName(d)] = l.tableContent[d];
     return n += JSON.stringify(t, null, 3), n += `
 `, n += `
 
@@ -12534,12 +12540,12 @@ var Se = /* @__PURE__ */ (function() {
   function k() {
     this.tableContent = {}, this.notNormalized = [], this.tableSignatures = [], this.child2parent = {}, this.objCounts = {}, this.output = function(r, o, b, x) {
       if (x != !1 && this.notNormalized.includes(r)) {
-        const t = p(this.parent(r), r), u = this.tableContent[t];
-        if (u != null) {
-          let y = `
-` + f(b) + this.tableName(t) + " /insert " + u.length;
-          if (u[0], N(u, this.refIdName(this.parent(r)), this.refIdName(r)))
-            return y += this.output(r, o, b + 1, !1), y;
+        const t = p(this.parent(r), r), d = this.tableContent[t];
+        if (d != null) {
+          let S = `
+` + f(b) + this.tableName(t) + " /insert " + d.length;
+          if (d[0], N(d, this.refIdName(this.parent(r)), this.refIdName(r)))
+            return S += this.output(r, o, b + 1, !1), S;
         }
       }
       let l = "";
@@ -12553,25 +12559,25 @@ var Se = /* @__PURE__ */ (function() {
 ` + f(b) + "id vc32 /pk";
       e: if (o != null && typeof o == "object") {
         if (Array.isArray(o))
-          for (const u in o) {
-            1 <= u && console.log("1 <= property !");
-            const y = o[u];
-            n = this.output(r, y, b, x);
+          for (const d in o) {
+            1 <= d && console.log("1 <= property !");
+            const S = o[d];
+            n = this.output(r, S, b, x);
             break e;
           }
         else
           r != "" && (this.tableContent[r] == null && console.log(), n += "  /insert " + this.tableContent[r].length);
         let t = "";
         this.tableSignatures.includes(r) || (n = "", b--);
-        for (let u in o) {
-          const y = o[u];
-          if (u != null) {
-            const C = V(r), B = u.toLowerCase();
-            if (r != null && C + "_id" == B && 0 < b && (t = u), C + "_id" == B || !isNaN(u) && !Array.isArray(o))
+        for (let d in o) {
+          const S = o[d];
+          if (d != null) {
+            const C = V(r), B = d.toLowerCase();
+            if (r != null && C + "_id" == B && 0 < b && (t = d), C + "_id" == B || !isNaN(d) && !Array.isArray(o))
               continue;
           }
-          const h = this.output(u + g(y), y, b + 1);
-          n += h;
+          const m = this.output(d + g(S), S, b + 1);
+          n += m;
         }
         t != "" && (n += `
 ` + f(b) + t);
@@ -12581,13 +12587,13 @@ var Se = /* @__PURE__ */ (function() {
       let x = {};
       for (let t in o)
         if (o[t] != null && typeof o[t] == "object") {
-          let u = r, y = b;
+          let d = r, S = b;
           if (isNaN(t)) {
-            u = t + g(o[t]);
-            const h = D(x);
-            h != null && (y = h);
+            d = t + g(o[t]);
+            const m = D(x);
+            m != null && (S = m);
           }
-          this.flatten(u, o[t], y);
+          this.flatten(d, o[t], S);
         } else
           x[t] = o[t];
       !this.notNormalized.includes(r) && b != null && Object.keys(x).length && (x[b.key] = b.value);
@@ -12597,13 +12603,13 @@ var Se = /* @__PURE__ */ (function() {
         if (n == null && (n = []), c(n, x) || n.push(x), this.notNormalized.includes(r)) {
           const t = this.parent(r);
           if (t != null) {
-            const u = p(t, r);
-            let y = this.tableContent[u];
-            y == null && (y = []);
-            const h = {};
-            h[this.refIdName(t)] = b.value;
+            const d = p(t, r);
+            let S = this.tableContent[d];
+            S == null && (S = []);
+            const m = {};
+            m[this.refIdName(t)] = b.value;
             let C = D(x);
-            C == null && (x.id = this.idSeq++, C = D(x)), h[this.refIdName(r)] = C.value, y.push(h), this.tableContent[u] = y;
+            C == null && (x.id = this.idSeq++, C = D(x)), m[this.refIdName(r)] = C.value, S.push(m), this.tableContent[d] = S;
           }
         }
         this.tableContent[r] = n;
@@ -12615,12 +12621,12 @@ var Se = /* @__PURE__ */ (function() {
       let l = !1;
       for (let t in o)
         if (o[t] != null && typeof o[t] == "object") {
-          let u = r;
+          let d = r;
           if (isNaN(t))
-            u = t + g(o[t]);
+            d = t + g(o[t]);
           else if (!Array.isArray(o))
             continue;
-          u != r && (this.child2parent[u] = r), this.duplicatesAndParents(u, o[t]), l = !0;
+          d != r && (this.child2parent[d] = r), this.duplicatesAndParents(d, o[t]), l = !0;
         }
       G(o) && !this.tableSignatures.includes(r) && this.tableSignatures.push(r), l || (this.objCounts[b] = x + 1), 1 < this.objCounts[b] && !this.notNormalized.includes(r) && this.notNormalized.push(r);
     }, this.parent = function(r) {
@@ -12662,20 +12668,20 @@ const Me = /* @__PURE__ */ (function() {
     for (let l = 0; l < x.length; l++) {
       const n = x[l];
       if (I.optionEQvalue("genpk", !0) && x[l].parseName() == "id") {
-        const y = n.content.toLowerCase().indexOf("id");
-        r.push(new f(j.duplicateId, new c(n.line, y), new c(n.line, y + 2)));
+        const S = n.content.toLowerCase().indexOf("id");
+        r.push(new f(j.duplicateId, new c(n.line, S), new c(n.line, S + 2)));
         continue;
       }
       const t = n.src[2];
       if (2 < n.src.length && t.value == "-") {
-        const y = t.begin;
-        r.push(new f(j.invalidDatatype, new c(n.line, y), new c(n.line, y + 2)));
+        const S = t.begin;
+        r.push(new f(j.invalidDatatype, new c(n.line, S), new c(n.line, S + 2)));
         continue;
       }
-      const u = n.src[1];
-      if (1 < n.src.length && u.value == "vc0") {
-        const y = u.begin;
-        r.push(new f(j.invalidDatatype, new c(n.line, y)));
+      const d = n.src[1];
+      if (1 < n.src.length && d.value == "vc0") {
+        const S = d.begin;
+        r.push(new f(j.invalidDatatype, new c(n.line, S)));
         continue;
       }
       r = r.concat(P(I, n)), r = r.concat(N(I, n)), r = r.concat(G(I, n));
@@ -12959,19 +12965,19 @@ const j = {
         if (t != null && !g[x].isOption("pk"))
           l.columns.push({ name: t, datatype: "number" });
         else {
-          let y = g[x].getExplicitPkName();
-          if (y != null && y.indexOf(",") < 0) {
-            let h = "number";
-            const C = g[x].findChild(y);
-            C != null && (h = C.parseType()), l.columns.push({ name: y, datatype: h });
+          let S = g[x].getExplicitPkName();
+          if (S != null && S.indexOf(",") < 0) {
+            let m = "number";
+            const C = g[x].findChild(S);
+            C != null && (m = C.parseType()), l.columns.push({ name: S, datatype: m });
           }
         }
         g[x].lateInitFks();
-        for (let y in g[x].fks) {
-          let h = g[x].fks[y];
-          if (0 < y.indexOf(",")) {
-            let R = this.find(h);
-            for (var I = split_str(y, ", "), k = 0; k < I.length; k++) {
+        for (let S in g[x].fks) {
+          let m = g[x].fks[S];
+          if (0 < S.indexOf(",")) {
+            let R = this.find(m);
+            for (var I = split_str(S, ", "), k = 0; k < I.length; k++) {
               var r = I[k];
               if (r == ",")
                 continue;
@@ -12981,38 +12987,38 @@ const j = {
             continue;
           }
           let C = "number";
-          const B = g[x].findChild(y);
+          const B = g[x].findChild(S);
           B != null && (C = B.parseType("fk"));
-          let L = this.find(h);
+          let L = this.find(m);
           if (L != null) {
             const R = L.getExplicitPkName();
             R != null && R.indexOf(",") < 0 && (C = L.getPkType());
           } else
-            L = this.find(y), L.isMany2One() & !y.endsWith("_id") && (h = y, y = singular(y));
-          l.columns.push({ name: y, datatype: C });
+            L = this.find(S), L.isMany2One() & !S.endsWith("_id") && (m = S, S = singular(S));
+          l.columns.push({ name: S, datatype: C });
         }
-        for (let y = 0; y < g[x].children.length; y++) {
-          let h = g[x].children[y];
-          if (h.parseType() != "table" && h.refId() == null && (l.columns.push({ name: h.parseName(""), datatype: h.parseType((C) => !0) }), 0 < h.indexOf("file"))) {
-            const C = h.parseName();
+        for (let S = 0; S < g[x].children.length; S++) {
+          let m = g[x].children[S];
+          if (m.parseType() != "table" && m.refId() == null && (l.columns.push({ name: m.parseName(""), datatype: m.parseType((C) => !0) }), 0 < m.indexOf("file"))) {
+            const C = m.parseName();
             l.columns.push({ name: C + "_filename", datatype: "varchar2(255" + this.semantics() + ")" }), l.columns.push({ name: C + "_mimetype", datatype: "varchar2(255" + this.semantics() + ")" }), l.columns.push({ name: C + "_charset", datatype: "varchar2(255" + this.semantics() + ")" }), l.columns.push({ name: C + "_lastupd", datatype: "date" });
           }
         }
-        const u = g[x].trimmedContent().toUpperCase();
-        if ((this.optionEQvalue("rowkey", !0) || 0 < u.indexOf("/ROWKEY")) && l.columns.push({ name: "row_key", datatype: "varchar2(30" + this.semantics() + ")" }), (this.optionEQvalue("rowVersion", "yes") || 0 < u.indexOf("/ROWVERSION")) && l.columns.push({ name: "row_version", datatype: "integer" }), this.optionEQvalue("Audit Columns", "yes") || 0 < u.indexOf("/AUDITCOLS")) {
-          let y = this.getOptionValue("createdcol");
-          l.columns.push({ name: y, datatype: this.getOptionValue("Date Data Type").toLowerCase() });
-          let h = this.getOptionValue("createdbycol");
-          l.columns.push({ name: h, datatype: "varchar2(255" + this.semantics() + ")" });
+        const d = g[x].trimmedContent().toUpperCase();
+        if ((this.optionEQvalue("rowkey", !0) || 0 < d.indexOf("/ROWKEY")) && l.columns.push({ name: "row_key", datatype: "varchar2(30" + this.semantics() + ")" }), (this.optionEQvalue("rowVersion", "yes") || 0 < d.indexOf("/ROWVERSION")) && l.columns.push({ name: "row_version", datatype: "integer" }), this.optionEQvalue("Audit Columns", "yes") || 0 < d.indexOf("/AUDITCOLS")) {
+          let S = this.getOptionValue("createdcol");
+          l.columns.push({ name: S, datatype: this.getOptionValue("Date Data Type").toLowerCase() });
+          let m = this.getOptionValue("createdbycol");
+          l.columns.push({ name: m, datatype: "varchar2(255" + this.semantics() + ")" });
           let C = this.getOptionValue("updatedcol");
           l.columns.push({ name: C, datatype: this.getOptionValue("Date Data Type").toLowerCase() });
           let B = this.getOptionValue("updatedbycol");
           l.columns.push({ name: B, datatype: "varchar2(255" + this.semantics() + ")" });
         }
         var o = this.additionalColumns();
-        for (let y in o) {
-          var b = o[y];
-          pad = tab + " ".repeat(this.maxChildNameLen() - y.length), ret += tab + y.toUpperCase() + pad + b + ` not null,
+        for (let S in o) {
+          var b = o[S];
+          pad = tab + " ".repeat(this.maxChildNameLen() - S.length), ret += tab + S.toUpperCase() + pad + b + ` not null,
 `;
         }
       }
@@ -13024,10 +13030,10 @@ const j = {
             let n = g[x].fks[l], t = this.find(n);
             if (t == null)
               continue;
-            let u = "id";
-            t.getExplicitPkName() != null && (u = t.getExplicitPkName()), p.links.push({
+            let d = "id";
+            t.getExplicitPkName() != null && (d = t.getExplicitPkName()), p.links.push({
               source: this.objPrefix() + n,
-              source_id: u,
+              source_id: d,
               target: this.objPrefix() + g[x].parseName(""),
               target_id: l
             });
@@ -13135,7 +13141,7 @@ function we(f, c) {
   return new Y(f, c).getErrors();
 }
 function oe() {
-  return "1.2.16";
+  return "1.2.17";
 }
 Y.version = oe;
 Y.toDDL = Ne;

@@ -768,6 +768,44 @@ view emp_v departments employees
     assert( "output.includes('constraint \\\"注文_顧客_id_fk\\\"')" );
     assert( "output.includes('create index \\\"注文_i1\\\" on \\\"注文\\\" (\\\"顧客_id\\\")')" );
 
+    // https://github.com/oracle/quicksql/issues/88
+    output = new quicksql(`documents
+    title vc200
+    body clob
+    embedding vector
+    embedding_1536 vector(1536)
+    embedding_float32 vector(1536, float32)
+    embedding_float64 vector(1536, float64)
+    embedding_int8 vector(768, int8)
+    embedding_binary vector(*, binary)
+    embedding_wildcard vector(*, float32)
+    embedding_dense vector(1536, float32, dense)
+    embedding_sparse vector(1536, float32, sparse)
+    legacy_embedding vect10k
+    `).getDDL();
+    assert( "output.includes('vector(*,*,*)')" );
+    assert( "output.includes('vector(1536)')" );
+    assert( "output.includes('vector(1536,float32)')" );
+    assert( "output.includes('vector(1536,float64)')" );
+    assert( "output.includes('vector(768,int8)')" );
+    assert( "output.includes('vector(*,binary)')" );
+    assert( "output.includes('vector(*,float32)')" );
+    assert( "output.includes('vector(1536,float32,dense)')" );
+    assert( "output.includes('vector(1536,float32,sparse)')" );
+    assert( "output.includes('vector(10240,*,*)')" );
+
+    // https://github.com/oracle/quicksql/issues/87
+    output = new quicksql(`table2
+    fk_after /fk table1 /nn
+    nn_before /nn /fk table1
+    ref_after /references table1 /nn
+    nn_before_ref /nn /references table1
+    `).getDDL();
+    assert( "output.match(/fk_after\\s+number not null/)" );
+    assert( "output.match(/nn_before\\s+number not null/)" );
+    assert( "output.match(/ref_after\\s+number not null/)" );
+    assert( "output.match(/nn_before_ref\\s+number not null/)" );
+
 } 
 
  
