@@ -237,15 +237,16 @@ let tree = (function(){
                 nameTo = tmp;
         
             
+            let typePos = nameTo;
             for( let i = 0; i < datatypes.length; i++ ) {
                 let pos = this.indexOf(datatypes[i]);
                 if( pos < 0 )
                     pos = this.indexOf(datatypes[i], true);
-                if( 0 < pos && pos < nameTo ) {
-                    nameTo = pos;
-                    return this.sugarcoatName(nameFrom, nameTo); 
-                }
+                if( 0 < pos && pos < typePos )
+                    typePos = pos;
             }
+            if( typePos < nameTo )
+                return this.sugarcoatName(nameFrom, typePos);
 
             for( let i = nameFrom; i < nameTo; i++ ) {
                 const tmp = this.src[i].value.toLowerCase();
@@ -362,6 +363,9 @@ let tree = (function(){
             if( this.indexOf('phone_number') == 0 )
                 ret = 'number';
             let from = this.indexOf('num', true);
+            const commentStart = this.indexOf('[');
+            if( 0 < commentStart && commentStart < from )
+                from = -1;
             if( 0 < from )
                 ret = 'number';
             let to = this.indexOf(')');  
@@ -471,9 +475,10 @@ let tree = (function(){
                 let len = '*';
                 if( '' != dim ) {  
                     let factor = 1; 
-                    if( dim.endsWith('k') ) 
+                    if( dim.endsWith('k') ) {
                         factor =  1024; 
-                    dim = dim.substring(0,dim.length-1);              
+                        dim = dim.substring(0,dim.length-1);
+                    }
                     len = parseInt(dim)*factor;
                 }
                 return 'vector('+len+',*,*)';

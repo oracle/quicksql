@@ -1,0 +1,7 @@
+table2
+    fk_after /fk table1 /nn
+    nn_before /nn /fk table1
+    ref_after /references table1 /nn
+    nn_before_ref /nn /references table1
+table1
+    name vc20
