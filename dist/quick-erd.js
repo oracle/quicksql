@@ -361,7 +361,7 @@ class f {
     });
   }
 }
-const E = "1.2.15", b = {
+const E = "1.2.16", b = {
   Diagram: f,
   version: E
 };

@@ -759,6 +759,15 @@ view emp_v departments employees
     assert( "0 < output.indexOf('Landon Glover') " );     
     assert( "0 < output.indexOf('Jack Jackson') " ); 
 
+    // https://github.com/oracle/quicksql/issues/90
+    output = new quicksql(`顧客
+  注文
+    item vc100
+    `).getDDL();
+    assert( "output.includes('\\\"顧客_id\\\"')" );
+    assert( "output.includes('constraint \\\"注文_顧客_id_fk\\\"')" );
+    assert( "output.includes('create index \\\"注文_i1\\\" on \\\"注文\\\" (\\\"顧客_id\\\")')" );
+
 } 
 
  
