@@ -385,6 +385,8 @@ let tree = (function(){
                 if( this.occursBeforeOption('json') ) 
                     ret = 'clob check ('+this.parseName()+' is json)';
             }
+            if( this.isOption('file') )
+                ret = 'blob';
 
             if( this.occursBeforeOption('tswltz') && this.indexOf('/')  ) 
                 ret = 'TIMESTAMP WITH LOCAL TIME ZONE'.toLowerCase();

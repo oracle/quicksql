@@ -189,6 +189,7 @@ const columnDirectives = [
       ,'cascade','setnull' //'set null'
       ,'fk'
       ,'pk' 
+      ,'file'
 ];
 
 function guessIndent( lines ) {    	

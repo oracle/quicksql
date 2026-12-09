@@ -11494,7 +11494,7 @@ let ue = (function() {
       const F = this.indexOf("[");
       0 < F && F < N && (N = -1), 0 < N && (m = "number");
       let O = this.indexOf(")");
-      if (0 < N && 0 < O && (m += this.content.toLowerCase().substring(n[N + 1].begin, n[O].end)), (0 <= this.indexOf("date") || this.indexOf("hiredate") == 0 || n[0].value.endsWith("_date") || n[0].value.startsWith("date_of_") || 1 < n.length && n[1].value == "d" || n[0].value.startsWith("created") || n[0].value.startsWith("updated")) && (m = f.getOptionValue("Date Data Type").toLowerCase()), M < 0 && (this.occursBeforeOption("clob") && (m = "clob"), (this.occursBeforeOption("blob") || this.occursBeforeOption("file")) && (m = "blob"), this.occursBeforeOption("json") && (m = "clob check (" + this.parseName() + " is json)")), this.occursBeforeOption("tswltz") && this.indexOf("/") ? m = "TIMESTAMP WITH LOCAL TIME ZONE".toLowerCase() : this.occursBeforeOption("tswtz") || this.occursBeforeOption("tstz") ? m = "TIMESTAMP WITH TIME ZONE".toLowerCase() : this.occursBeforeOption("ts") && (m = "TIMESTAMP".toLowerCase()), l) {
+      if (0 < N && 0 < O && (m += this.content.toLowerCase().substring(n[N + 1].begin, n[O].end)), (0 <= this.indexOf("date") || this.indexOf("hiredate") == 0 || n[0].value.endsWith("_date") || n[0].value.startsWith("date_of_") || 1 < n.length && n[1].value == "d" || n[0].value.startsWith("created") || n[0].value.startsWith("updated")) && (m = f.getOptionValue("Date Data Type").toLowerCase()), M < 0 && (this.occursBeforeOption("clob") && (m = "clob"), (this.occursBeforeOption("blob") || this.occursBeforeOption("file")) && (m = "blob"), this.occursBeforeOption("json") && (m = "clob check (" + this.parseName() + " is json)")), this.isOption("file") && (m = "blob"), this.occursBeforeOption("tswltz") && this.indexOf("/") ? m = "TIMESTAMP WITH LOCAL TIME ZONE".toLowerCase() : this.occursBeforeOption("tswtz") || this.occursBeforeOption("tstz") ? m = "TIMESTAMP WITH TIME ZONE".toLowerCase() : this.occursBeforeOption("ts") && (m = "TIMESTAMP".toLowerCase()), l) {
         if (this.isOption("fk") || 0 < this.indexOf("reference", !0)) {
           const e = this.refId();
           let a = "number";
@@ -12791,7 +12791,8 @@ const Me = /* @__PURE__ */ (function() {
   "cascade",
   "setnull",
   "fk",
-  "pk"
+  "pk",
+  "file"
 ];
 function Be(f) {
   let c = [];
