@@ -11438,7 +11438,7 @@ let ue = (function() {
       let v = M;
       for (let B = 0; B < L.length; B++) {
         let E = this.indexOf(L[B]);
-        E < 0 && (E = this.indexOf(L[B], !0)), 0 < E && E < v && (v = E);
+        E < 0 && L[B] != "d" && (E = this.indexOf(L[B], !0)), 0 < E && E < v && (v = E);
       }
       if (v < M)
         return this.sugarcoatName(l, v);
@@ -12377,7 +12377,7 @@ modify ` + v + " generated always  as identity restart start with " + (this.card
           const B = m.parent;
           B.fks == null && (B.fks = []);
           let E = m.refId();
-          E == null && (E = m.parseName()), B.fks[m.parseName() + "_id"] = E;
+          E == null && (E = m.parseName()), B.fks[_(m.parseName(), "_id")] = E;
         }
         n = "";
         continue;

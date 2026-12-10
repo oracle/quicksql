@@ -240,7 +240,7 @@ let tree = (function(){
             let typePos = nameTo;
             for( let i = 0; i < datatypes.length; i++ ) {
                 let pos = this.indexOf(datatypes[i]);
-                if( pos < 0 )
+                if( pos < 0 && datatypes[i] != 'd' )
                     pos = this.indexOf(datatypes[i], true);
                 if( 0 < pos && pos < typePos )
                     typePos = pos;
@@ -1804,7 +1804,7 @@ let tree = (function(){
                         let refId = node.refId();
                         if( refId == null )
                             refId = node.parseName();
-                        parent.fks[node.parseName()+'_id'] = refId;
+                        parent.fks[concatNames(node.parseName(), '_id')] = refId;
                     }
 
                     line = '';
