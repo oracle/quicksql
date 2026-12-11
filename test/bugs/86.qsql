@@ -1,0 +1,3 @@
+my_table
+    org_no vc11 [Swedish organization number XXXXXX-XXXX.]
+    vat_nr vc20 [VAT number for non swedish companies.]

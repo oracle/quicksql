@@ -1,0 +1,10 @@
+invoices
+  invoice discount number
+  invoice charge number
+  invoice number
+
+embeddings
+  embedding vectors count number
+  embedding number
+  source vect10kb
+  vectors formatted vector(768, int8)

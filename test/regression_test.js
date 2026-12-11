@@ -98,6 +98,14 @@ function processFile( subdir, file ) {
         output = p.getDDL();
         const errors =  p.getErrors(text);
         checkNoError(errors);
+        if( file == '70' ) {
+            const sourceStart = output.indexOf('/*');
+            const sourceEnd = output.lastIndexOf('*/');
+            const pastedSource = output.substring(sourceStart+2,sourceEnd);
+            const pasted = new quicksql(pastedSource);
+            output = pasted.getDDL();
+            checkNoError(pasted.getErrors(pastedSource));
+        }
     }    
 
     let cmp = null;
@@ -114,7 +122,7 @@ function processFile( subdir, file ) {
     let sc= lexer( cmp, false, true, "" );
     let i = 0;
     while (i < so.length && i < sc.length ) {
-        const strict = 0 < subdir.indexOf('/star/') || 0 <= file.indexOf('/JSON/');
+        const strict = 0 < subdir.indexOf('/star/') || 0 <= file.indexOf('/JSON/') || file == '71'; // Vector dimensions must match exactly.
         if( !compareTokens(so[i], sc[i], strict) ) {
             //var linec = Service.charPos2LineNo(cmp, sc[i].begin);
             //var linecOffset = Service.lineNo2CharPos(cmp, linec);
