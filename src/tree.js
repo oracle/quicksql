@@ -10,7 +10,7 @@ let tree = (function(){
     let tab= '    ';
     const stringTypes = ['string', 'varchar2', 'varchar', 'vc' , 'char'];
     const boolTypes = ['yn', 'boolean', 'bool', ];
-    const vectTypes = ['vect', 'vector', ];
+    const vectorAliases = ['vector', 'vect'];
     let datatypes = [
         'integer',
         'number', 'num',
@@ -26,7 +26,6 @@ let tree = (function(){
     ];           
     datatypes = datatypes.concat(stringTypes);
     datatypes = datatypes.concat(boolTypes);
-    datatypes = datatypes.concat(vectTypes);
 
     /**
      * Node in QSQL tree defining a Table, a Column, a View, or an Option
@@ -237,11 +236,9 @@ let tree = (function(){
                 nameTo = tmp;
         
             
-            let typePos = nameTo;
+            let typePos = this.findVectorType()?.position ?? nameTo;
             for( let i = 0; i < datatypes.length; i++ ) {
-                let pos = this.indexOf(datatypes[i]);
-                if( pos < 0 && vectTypes.includes(datatypes[i]) )
-                    pos = this.indexOf(datatypes[i], true);
+                const pos = this.indexOf(datatypes[i]);
                 if( 0 < pos && pos < typePos )
                     typePos = pos;
             }
@@ -325,14 +322,9 @@ let tree = (function(){
                     ret = 'varchar2';
             }
 
-            const vector = this.vectorType('vector'); 
+            const vector = this.vectorType();
             if( vector != null ) 
                 ret = vector;
-            else {
-                const vect = this.vectorType('vect'); 
-                if( vect != null ) 
-                    ret = vect;
-            }
 
             const parent_child = concatNames(parent.parseName(),'_',this.parseName());
 
@@ -460,32 +452,48 @@ let tree = (function(){
             return ret;
         };
 
-        this.vectorType = function( mnemonics ) {
-            const vectPos = this.indexOf(mnemonics, true);  
-            const src = this.src; 
-            if( 0 < vectPos ) {
-                if( src[vectPos].value.length == mnemonics.length && src[vectPos+1]?.value == '(' ) {
-                    let closeParen = vectPos + 2;
-                    while( closeParen < src.length && src[closeParen].value != ')' && src[closeParen].value != '/' && src[closeParen].value != '[' )
-                        closeParen++;
-                    if( closeParen < src.length && src[closeParen].value == ')' ) {
-                        const args = src.slice(vectPos+2,closeParen).map(token=>token.value.toLowerCase()).join('');
-                        return args == '' ? 'vector(*,*,*)' : 'vector('+args+')';
-                    }
-                }
-                let dim = src[vectPos].value.substring(mnemonics.length);
-                let len = '*';
-                if( '' != dim ) {  
-                    let factor = 1; 
-                    if( dim.endsWith('k') ) {
-                        factor =  1024; 
-                        dim = dim.substring(0,dim.length-1);
-                    }
-                    len = parseInt(dim)*factor;
-                }
-                return 'vector('+len+',*,*)';
+        this.findVectorType = function() {
+            const src = this.src;
+            const start = src[0].value == '>' || src[0].value == '<' ? 2 : 1;
+            for( let position = start; position < src.length; position++ ) {
+                const value = src[position].value.toLowerCase();
+                if( value == '/' || value == '[' )
+                    break;
+
+                const alias = vectorAliases.find(alias => value.startsWith(alias));
+                if( alias == null )
+                    continue;
+
+                const suffix = value.slice(alias.length);
+                if( suffix == '' )
+                    return { position, dimension: null };
+
+                const hasKSuffix = suffix.endsWith('k');
+                const digits = hasKSuffix ? suffix.slice(0, -1) : suffix;
+                if( digits.length > 0 && Array.from(digits).every(digit => '0' <= digit && digit <= '9') )
+                    return { position, dimension: Number(digits) * (hasKSuffix ? 1024 : 1) };
             }
             return null;
+        };
+
+        this.vectorType = function() {
+            const src = this.src;
+            const match = this.findVectorType();
+            if( match == null )
+                return null;
+
+            const { position, dimension } = match;
+            if( dimension == null && src[position+1]?.value == '(' ) {
+                let closeParen = position + 2;
+                while( closeParen < src.length && src[closeParen].value != ')' && src[closeParen].value != '/' && src[closeParen].value != '[' )
+                    closeParen++;
+                if( src[closeParen]?.value == ')' ) {
+                    const args = src.slice(position+2,closeParen).map(token=>token.value.toLowerCase()).join('');
+                    if( args != '' )
+                        return 'vector('+args+')';
+                }
+            }
+            return 'vector('+(dimension ?? '*')+',*,*)';
         }
 
         this.genConstraint = function ( optQuote ) {
