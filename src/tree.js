@@ -884,7 +884,7 @@ let tree = (function(){
                     }
                 }
                 const fkColumn = concatNames(fk, _id);
-                const fkNotNull = attr != null && (attr.isOption('nn') || attr.isOption('notnull') || attr.indexOf('not')+1 == attr.indexOf('null')) ? ' not null' : '';
+                const fkNotNull = attr != null && (attr.isOption('nn') || attr.isOption('notnull') || attr.isOption('not', 'null')) ? ' not null' : '';
                 pad = tab+' '.repeat(this.maxChildNameLen() - fk.length);
                 ret += tab + fkColumn + pad + type;
                 if( refNode.line < this.line || refNode.isMany2One() ) {

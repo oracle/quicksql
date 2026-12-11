@@ -11744,7 +11744,7 @@ let ue = (function() {
           A != null && A.indexOf(",") < 0 && (i = u.getPkType());
         } else
           u = f.find(e), u.isMany2One() & !e.endsWith("_id") && (a = e, e = V(e), S = "_id");
-        const T = _(e, S), h = s != null && (s.isOption("nn") || s.isOption("notnull") || s.indexOf("not") + 1 == s.indexOf("null")) ? " not null" : "";
+        const T = _(e, S), h = s != null && (s.isOption("nn") || s.isOption("notnull") || s.isOption("not", "null")) ? " not null" : "";
         if (t = c + " ".repeat(this.maxChildNameLen() - e.length), l += c + T + t + i, u.line < this.line || u.isMany2One()) {
           const A = _(_(n, "_"), T, "_fk");
           l += c + c + " ".repeat(this.maxChildNameLen()) + "constraint " + A + `

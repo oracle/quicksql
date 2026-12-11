@@ -5,3 +5,8 @@ table2
     nn_before_ref /nn /references table1
 table1
     name vc20
+orders
+    customer_id number /fk customers [was not null in the legacy schema]
+    billing_customer_id number /fk customers
+customers
+    name vc20
