@@ -11438,7 +11438,7 @@ let ue = (function() {
       let v = M;
       for (let B = 0; B < L.length; B++) {
         let E = this.indexOf(L[B]);
-        E < 0 && L[B] != "d" && (E = this.indexOf(L[B], !0)), 0 < E && E < v && (v = E);
+        E < 0 && P.includes(L[B]) && (E = this.indexOf(L[B], !0)), 0 < E && E < v && (v = E);
       }
       if (v < M)
         return this.sugarcoatName(l, v);

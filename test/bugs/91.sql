@@ -4,6 +4,7 @@ create table invoices (
     id         number default on null to_number(sys_guid(), 'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')
                constraint invoices_id_pk primary key,
     invoice_discount    number,
+    invoice_charge    number,
     invoice    number
 );
 
@@ -14,6 +15,7 @@ create table invoices (
 /*
 invoices
   invoice discount number
+  invoice charge number
   invoice number
 
 
