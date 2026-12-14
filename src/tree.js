@@ -11,6 +11,10 @@ let tree = (function(){
     const stringTypes = ['string', 'varchar2', 'varchar', 'vc' , 'char'];
     const boolTypes = ['yn', 'boolean', 'bool', ];
     const vectorAliases = ['vector', 'vect'];
+    const columnDirectivesWithoutArguments = new Set([
+        'idx', 'index', 'indexed', 'unique', 'uk', 'upper', 'lower',
+        'nn', 'cascade', 'setnull', 'pk', 'file'
+    ]);
     let datatypes = [
         'integer',
         'number', 'num',
@@ -231,12 +235,13 @@ let tree = (function(){
             if( 0 < tmp )
                 nameTo = tmp;
 
+            const vectorType = this.findVectorType();
             tmp = this.indexOf('[');
-            if( 0 < tmp )
+            if( 0 < tmp && (vectorType == null || tmp < nameTo) )
                 nameTo = tmp;
         
             
-            let typePos = this.findVectorType()?.position ?? nameTo;
+            let typePos = vectorType?.position ?? nameTo;
             for( let i = 0; i < datatypes.length; i++ ) {
                 const pos = this.indexOf(datatypes[i]);
                 if( 0 < pos && pos < typePos )
@@ -457,8 +462,18 @@ let tree = (function(){
             const start = src[0].value == '>' || src[0].value == '<' ? 2 : 1;
             for( let position = start; position < src.length; position++ ) {
                 const value = src[position].value.toLowerCase();
-                if( value == '/' || value == '[' )
+                if( value == '[' )
                     break;
+                if( value == '/' ) {
+                    const directive = src[position+1]?.value.toLowerCase();
+                    if( directive == 'not' && src[position+2]?.value.toLowerCase() == 'null' )
+                        position += 2;
+                    else if( columnDirectivesWithoutArguments.has(directive) )
+                        position++;
+                    else
+                        break;
+                    continue;
+                }
 
                 const alias = vectorAliases.find(alias => value.startsWith(alias));
                 if( alias == null )

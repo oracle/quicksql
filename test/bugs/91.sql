@@ -14,8 +14,14 @@ create table embeddings (
     embedding_vectors_count    number,
     embedding                  number,
     source_vect10kb            varchar2(4000 char),
-    vectors_formatted          vector(768,int8)
+    vectors_formatted          vector(768,int8),
+    embedding_required         vector(10240,*,*) not null,
+    embedding_required_control vector(10240,*,*) not null,
+    extra_embedding            vector(123,*,*) not null,
+    source_note                varchar2(4000 char) default on null 'vector123'
 );
+
+comment on column embeddings.extra_embedding is 'embedding data';
 
 
 
@@ -32,6 +38,10 @@ embeddings
   embedding number
   source vect10kb
   vectors formatted vector(768, int8)
+  embedding required /nn vect10k
+  embedding required control vect10k /nn
+  extra embedding /not null vector123 [embedding data]
+  source note /default vector123
 
 
 -- Non-default options:

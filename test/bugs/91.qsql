@@ -8,3 +8,7 @@ embeddings
   embedding number
   source vect10kb
   vectors formatted vector(768, int8)
+  embedding required /nn vect10k
+  embedding required control vect10k /nn
+  extra embedding /not null vector123 [embedding data]
+  source note /default vector123
