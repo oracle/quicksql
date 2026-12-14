@@ -491,7 +491,7 @@ export const quicksql = (function () {
             }
             
 
-            output += '\n Non-default options:\n# settings = '+JSON.stringify(this.nonDefaultOptions())+'\n';
+            output += '\n-- Non-default options:\n# settings = '+JSON.stringify(this.nonDefaultOptions())+'\n';
 
             output += '\n*/';
 

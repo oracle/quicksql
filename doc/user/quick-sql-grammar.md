@@ -67,6 +67,7 @@ A comment can appear between any keywords, parameters, or punctuation marks in a
 | vcNNN,vc(NNN)                               | VARCHAR2(NNN)                 |
 | vc32k                                       | VARCHAR2(32767)               |
 | vect, vector                                | VECTOR(*,*,*)                 |
+| vector(n[, format[, storage]])              | VECTOR with dimension, format, and storage options |
 | vectNNN,vect(NNN)                           | VECTOR(NNN,*,*)               |
 | vcNk                                        | VARCHAR2(N*1024)              |
 | clob                                        | CLOB                          |
@@ -74,6 +75,10 @@ A comment can appear between any keywords, parameters, or punctuation marks in a
 | json                                        | CLOB CHECK (&lt;COLUMN_NAME&gt; IS JSON) |
 | file                                        | Adds a BLOB column and _FILENAME, \_CHARSET, \_MIMETYPE, \_LASTUPD columns that enhance the ability for file download via a browser |
 <!-- markdownlint-enable MD013 -->
+
+For example, `vector(1536)`, `vector(1536, float32)`, and
+`vector(1536, float32, sparse)` preserve the supplied vector dimension, format,
+and storage option in the generated DDL.
 
 ## Table Directives
 

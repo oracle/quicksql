@@ -1,0 +1,3 @@
+person
+    name
+# settings = {"apex":"Y","db":"19c","pk":"IDENTITY"}

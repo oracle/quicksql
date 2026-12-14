@@ -3,5 +3,6 @@ data_feed_vectors
     EMBED_VECTOR vect
     EMBED vector
     E2  vector123    
+    EMBED_VECTOR_8200 vector8200
   
 # genpk: false
